@@ -17,7 +17,7 @@ Small professional-service websites, especially therapy or wellness practices th
 - Four linked pages with a sticky header, a phone menu and a booking bar
 - Home page with a cloud film, service rows, hours and a short introduction
 - Services page with individual, couples and group offerings plus example specialties
-- About page with a placeholder portrait, demo credentials and a short made-up bio
+- About page with a placeholder portrait, placeholder credentials and a short bio
 - Getting started steps that point at a placeholder patient portal, plus common questions
 - A 988 crisis line in the footer, and a note asking people not to send health information by email
 - Works on a phone, with self-hosted fonts

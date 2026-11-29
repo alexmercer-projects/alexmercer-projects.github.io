@@ -185,7 +185,7 @@ p { margin: 0; }
 .section { padding-block: 40px 24px; }
 .section-head { display: grid; gap: 12px 32px; margin-bottom: 22px; }
 .section-head h2 { font-weight: 800; font-size: clamp(32px, 7.4vw, 52px); line-height: 0.95; letter-spacing: -0.035em; }
-.section-head p.note { font-size: 16px; line-height: 1.5; color: var(--soft); max-width: 30em; }
+.section-head p.note { font-size: 16px; line-height: 1.5; color: var(--soft); max-width: 36em; margin-top: 12px; }
 @media (min-width: 900px) { .section-head { grid-template-columns: 1fr auto; align-items: end; } .section { padding-block: 48px 24px; } .section + .section { padding-top: 64px; } }
 
 /* Featured piece (Fig. 1) */

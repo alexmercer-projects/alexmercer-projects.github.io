@@ -40,11 +40,11 @@ Notes:
 
 - The build writes an empty `.nojekyll` file into `dist`, so GitHub serves every file without running Jekyll.
 - `404.html` finds its way back to the homepage on its own.
-- GitHub Pages can't send custom headers, so every demo page for a made-up business carries `<meta name="robots" content="noindex">` in its own `<head>`.
+- GitHub Pages can't send custom headers, so every live preview page that should stay out of search results carries `<meta name="robots" content="noindex">` in its own `<head>`.
 
 ## Honesty rules the site follows
 
-Every piece is labelled "Concept demo" (made-up business) or "Spec sample" (unpublished writing). No client names, logos, ratings, results or testimonials. Only two prices appear: "From $20 / article" and "From $175 / ad set". The only contact is the email link. See `ADDING-A-PIECE.md` before adding anything.
+The work page says some of the pieces are client work and some are projects built to show what Alex can do. Individual pieces are not labelled as client jobs. Unpublished writing is labelled "Spec sample". No client names, logos, ratings, results or testimonials. Only two prices appear: "From $20 / article" and "From $175 / ad set". Everything else is quoted per job. The only public contact is the email link. See `ADDING-A-PIECE.md` before adding anything.
 
 ## Licenses
 

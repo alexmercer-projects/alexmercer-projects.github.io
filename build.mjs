@@ -35,7 +35,7 @@ const icon = {
 };
 
 // ---------- validate ----------
-const REQUIRED = ['id', 'title', 'short', 'category', 'label', 'folder', 'summary', 'cover'];
+const REQUIRED = ['id', 'title', 'short', 'category', 'folder', 'summary', 'cover'];
 const ids = new Set();
 pieces.forEach((p, i) => {
   for (const k of REQUIRED) if (!p[k]) fail(`piece #${i + 1} (${p.id || 'no id'}) is missing "${k}" in pieces.json`);
@@ -139,8 +139,7 @@ function contact(heading, line) {
 
 const footer = (root) => `<footer class="site-footer">
   <div class="wrap">
-    <span>${esc(site.business)} &#183; US-based &#183; <a href="${mailto}">${esc(site.email)}</a></span>
-    <span>Concept demos use made-up businesses and example data. Spec samples are unpublished.</span>
+    <span>${esc(site.name)} &#183; US-based &#183; <a href="${mailto}">${esc(site.email)}</a></span>
   </div>
 </footer>
 </body>
@@ -165,7 +164,7 @@ function card(p, n) {
   const cover = `work/${p.id}/img/cover.webp`;
   return `<li data-group="${esc(groupOf(p.category))}"${featured && p === featured ? ' data-featured' : ''}>
   <a class="card" href="work/${p.id}/index.html">
-    <span class="card__meta label"><span>N&#186; ${pad(n)} &#183; ${esc(p.category)}</span><span class="lab">${esc(p.label)}</span></span>
+    <span class="card__meta label"><span>N&#186; ${pad(n)} &#183; ${esc(p.category)}</span>${p.label ? `<span class="lab">${esc(p.label)}</span>` : ''}</span>
     <img src="${cover}" alt="${esc(p.coverAlt || p.title)}" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card__body"><span class="card__title">${esc(p.title)}</span><span class="card__sum">${esc(p.summary)}</span></span>
     <span class="card__foot">${exts.map((e) => `<span>${esc(e)}</span>`).join('')}</span>
@@ -173,17 +172,19 @@ function card(p, n) {
 </li>`;
 }
 
-// Services table rows: [service, typical job, free sample, fixed price or '' for "Quoted per job", extra class].
+// Services table rows: [service, typical job, unused, fixed price or '' for "Quoted per job", extra class].
 // Only two fixed prices are allowed on the site. Everything else is quoted per job.
+// How we start a job is in the README. Do not put those terms on the public pages.
 const SERVICES = [
-  ['WordPress formatting', 'Get a batch of drafts live, with headings, images and SEO fields, once the copy and images are ready.', 'One of your posts, formatted and ready to publish.', 'From $20 / article'],
-  ['Facebook &amp; Instagram ads', 'Six feed ads with headlines and captions, plus a 15-second Reel script.', 'Two of the six ads, with headlines and captions.', 'From $175 / ad set'],
-  ['Small-business websites', 'A one-pager for a trade, shop, nonprofit or community group, plus WordPress and Shopify fixes. It works on phones and has tap-to-call or a contact link. Usually 2 to 3 days.', 'The top section of your homepage, on desktop and phone.', ''],
-  ['Spreadsheets &amp; dashboards', 'A budget, payment log or job tracker in Excel or Google Sheets.', 'One working tab, built around your own columns.', ''],
-  ['Writing &amp; scripts', 'Video and YouTube scripts, listings, posting plans and articles.', 'The opening section, or the first 30 seconds of a script.', ''],
-  ['Automations &amp; admin', 'Moving orders or data between tools, trackers, voice notes to tasks, inbox and calendar setup.', 'One working step of the setup, tested on your files.', ''],
-  ['Something else?', "If it's done on a computer, I can probably help. Data cleanup, file conversions, automations, research, fixing a broken page. Send it over and I'll tell you straight if it's a fit.", '', '', 'service--else'],
-];
+  ['Websites', 'A one-pager or a small multi-page site for a trade, shop, practice or group, plus WordPress and Shopify fixes. It works on phones and has tap-to-call or a contact link. A simple site usually takes a few days.', '', ''],
+  ['Small apps and fixes', 'Bug fixes, small web apps, and getting a half-finished site or app actually working. Scripts too, when a little code will save you the manual work.', '', ''],
+  ['Automations', 'Moving orders or data between tools, quote or intake forms that file themselves, inbox and calendar setup, voice notes turned into tasks.', '', ''],
+  ['Spreadsheets', 'A budget, payment log or job tracker in Excel or Google Sheets.', '', ''],
+  ['Writing', 'Articles, listings, video scripts, posting plans, and other copy.', '', ''],
+  ['WordPress formatting', 'I get a batch of drafts live, with headings, images and SEO fields, once the copy and images are ready.', '', 'From $20 / article'],
+  ['Facebook &amp; Instagram ads', 'Six feed ads with headlines and captions, plus a 15-second Reel script.', '', 'From $175 / ad set'],
+  ['Something else?', "If it's done on a computer, I can probably help. Data cleanup, file conversions, research, fixing a broken page. Send it over and I'll tell you straight if it's a fit.", '', '', 'service--else'],
+]
 
 function homepage() {
   const counts = {};
@@ -201,8 +202,8 @@ function homepage() {
   const fDl = featured ? ((featured.downloads || []).find((d) => /\.xlsx$/i.test(dlName(d))) || (featured.downloads || [])[0]) : null;
 
   return head({
-    title: `${site.name} · websites, spreadsheets, ads and writing`,
-    description: 'Alex Mercer is a US-based freelancer who builds small-business websites, spreadsheets, ads and writing. You get a free sample first. Most jobs are done within 24 hours.',
+    title: `${site.name} · websites, small apps, and automations`,
+    description: "I'm Alex, a US-based freelancer. I build websites, small apps, and automations, and I also write, make spreadsheets, and run ads. Email me the job. I can usually start the same day.",
     root: '', canonical: '/', image: '/assets/og.png',
   }) + `
 <main id="main">
@@ -211,8 +212,8 @@ function homepage() {
     <div class="hero__grid${featured ? '' : ' hero__grid--plain'}">
       <div class="hero__copy">
         <p class="eyebrow label"><i aria-hidden="true"></i>Freelancer &#183; US-based &#183; Available now</p>
-        <h1 id="hero-title">I build websites, spreadsheets, ads and writing for small businesses.</h1>
-        <p class="hero__intro">I'm Alex. Email me the job and I can usually start the same day.</p>
+        <h1 id="hero-title">I build websites, small apps, and automations.</h1>
+        <p class="hero__intro">I'm Alex. I also write, make spreadsheets, and run ads when that's the job. Email me what you need and I can usually start the same day.</p>
       </div>
 
       ${featured ? `<figure class="featured">
@@ -224,7 +225,7 @@ function homepage() {
         </a>
         <figcaption class="featured__cap">
           <div>
-            <p class="featured__l1 label"><span class="fig">Fig. 1</span>N&#186; ${pad(fn)} &#183; ${esc(featured.category)} &#183; ${esc(featured.label)}</p>
+            <p class="featured__l1 label"><span class="fig">Fig. 1</span>N&#186; ${pad(fn)} &#183; ${esc(featured.category)}${featured.label ? ` &#183; ${esc(featured.label)}` : ''}</p>
             <p class="featured__l2"><a href="work/${featured.id}/index.html">${esc(featured.featuredTitle || featured.title)}.</a> ${esc(featured.featuredLine || featured.summary)}</p>
           </div>
           <div class="featured__actions">
@@ -239,8 +240,8 @@ function homepage() {
         <h2 class="label steps-head">How it works</h2>
         <ol class="steps">
           <li><span class="num" aria-hidden="true">01</span><span class="txt">Email me the job.<small>Say what you need and attach any files you have.</small></span></li>
-          <li><span class="num" aria-hidden="true">02</span><span class="txt">See a free sample.<small>Before you pay anything. If the sample isn't right, you don't owe anything.</small></span></li>
-          <li><span class="num" aria-hidden="true">03</span><span class="txt">Approve it and I finish the rest.<small>Most jobs within 24 hours. Bigger jobs are quoted up front.</small></span></li>
+          <li><span class="num" aria-hidden="true">02</span><span class="txt">We'll talk it through.<small>I'll write back with how I'd approach it, and any questions I have.</small></span></li>
+          <li><span class="num" aria-hidden="true">03</span><span class="txt">Then I finish the rest.<small>Small jobs often wrap up in a day or two. Bigger ones get a quote up front.</small></span></li>
         </ol>
       </div>
     </div>
@@ -257,8 +258,9 @@ function homepage() {
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="label" style="color:var(--muted);margin-bottom:8px">Index of work &#183; ${pieces.length} items</p>
-        <h2 id="work-title">The work is the sample.</h2>
+        <p class="label" style="color:var(--muted);margin-bottom:8px">Work &#183; ${pieces.length} pieces</p>
+        <h2 id="work-title">Here's some of the work.</h2>
+        <p class="note">Some client work, and some projects I built to show what I can do.</p>
       </div>
     </div>
 
@@ -270,7 +272,7 @@ ${pieces.map((p, i) => card(p, i + 1)).join('\n')}
     </ul>
     <p id="grid-status" class="grid-status label" role="status" aria-live="polite"></p>
     <div class="more" id="more">
-      <button class="btn" type="button" aria-controls="work-grid" aria-expanded="false" data-less="Show less &#8593;">Show all ${pieces.length} items ${icon.down}</button>
+      <button class="btn" type="button" aria-controls="work-grid" aria-expanded="false" data-less="Show less &#8593;">Show all ${pieces.length} pieces ${icon.down}</button>
     </div>
   </div>
 </section>
@@ -283,7 +285,7 @@ ${pieces.map((p, i) => card(p, i + 1)).join('\n')}
     </div>
     <div class="services">
       <div class="services-head label" aria-hidden="true"><span>Service</span><span>Typical job</span><span style="text-align:right">Price</span></div>
-      ${SERVICES.map(([name, job, sample, price, extra]) => `<div class="service${extra ? ' ' + extra : ''}"${extra ? ' id="something-else"' : ''}><h3>${name}</h3><div class="service__job"><p>${job}</p>${sample ? `<p class="sample"><b>Free sample.</b> ${sample}</p>` : ''}</div><p class="price${price ? '' : ' quoted'}">${price || 'Quoted per job'}</p></div>`).join('\n      ')}
+      ${SERVICES.map(([name, job, _sample, price, extra]) => `<div class="service${extra ? ' ' + extra : ''}"${extra ? ' id="something-else"' : ''}><h3>${name}</h3><div class="service__job"><p>${job}</p></div><p class="price${price ? '' : ' quoted'}">${price || 'Quoted per job'}</p></div>`).join('\n      ')}
     </div>
   </div>
 </section>
@@ -292,16 +294,17 @@ ${pieces.map((p, i) => card(p, i + 1)).join('\n')}
   <div class="wrap about__grid">
     <h2 id="about-title">About</h2>
     <div class="about__body">
-      <p class="about__lead">I'm Alex, a US-based freelancer. I build small websites, write and format copy, and make spreadsheets and ads. I work by email and can usually start the same day.</p>
+      <p class="about__lead">I'm Alex, a US-based freelancer. I build websites, small apps, and automations, and I take on writing, spreadsheets, and ads when that's what you need. I work by email, keep flexible hours including evenings and weekends, and I can usually start the same day. Happy to show you a quick example first if that helps.</p>
       <dl class="expect">
         <div><dt>Replies</dt><dd>I usually reply the same day.</dd></div>
+        <div><dt>Turnaround</dt><dd>Small jobs often take a day or two. I'll quote bigger ones before I start.</dd></div>
         <div><dt>Your files</dt><dd>You own the finished files once it's paid for, and small revisions are included.</dd></div>
       </dl>
     </div>
   </div>
 </section>
 </main>
-` + contact('Got a specific job?', 'Email me the brief and any files and I will get started.') + footer('');
+` + contact('Got a job in mind?', "Email me what you need and any files you have. I'll write back and we can talk it through.") + footer('');
 }
 
 // ---------- project page ----------
@@ -369,7 +372,7 @@ function projectPage(p, i) {
   <section class="p-section" id="read" aria-labelledby="r-title">
     <h2 id="r-title">${esc(p.readingTitle || 'Read the sample')}</h2>
     <article class="reading">
-      <div class="reading__bar label"><span>${esc(p.short)}</span><span>${esc(p.label)}</span></div>
+      <div class="reading__bar label"><span>${esc(p.short)}</span>${p.label ? `<span>${esc(p.label)}</span>` : ''}</div>
       <div class="prose">
 ${markdown(fs.readFileSync(path.join(PIECES_DIR, p.reading), 'utf8'), { headingOffset: 1 })}
       </div>
@@ -383,10 +386,10 @@ ${markdown(fs.readFileSync(path.join(PIECES_DIR, p.reading), 'utf8'), { headingO
   }) + `
 <main id="main">
 <div class="wrap">
-  <nav class="crumbs label" aria-label="Breadcrumb"><a href="../../index.html#work">Index of work</a><span aria-hidden="true">/</span><span>N&#186; ${pad(n)} &#183; ${esc(p.short)}</span></nav>
+  <nav class="crumbs label" aria-label="Breadcrumb"><a href="../../index.html#work">All the work</a><span aria-hidden="true">/</span><span>N&#186; ${pad(n)} &#183; ${esc(p.short)}</span></nav>
   <div class="p-head">
     <div>
-      <p class="p-meta"><span class="tag">N&#186; ${pad(n)}</span><span class="tag">${esc(p.category)}</span><span class="tag tag--label">${esc(p.label)}</span></p>
+      <p class="p-meta"><span class="tag">N&#186; ${pad(n)}</span><span class="tag">${esc(p.category)}</span>${p.label ? `<span class="tag tag--label">${esc(p.label)}</span>` : ''}</p>
       <h1>${esc(p.title)}</h1>
       <p class="p-summary">${esc(p.summary)}</p>
     </div>
@@ -394,12 +397,12 @@ ${markdown(fs.readFileSync(path.join(PIECES_DIR, p.reading), 'utf8'), { headingO
       <div class="p-actions">
         ${actions.join('\n        ')}
       </div>
-      <p class="honesty"><b>${esc(p.label)}</b>${esc(p.labelNote || (site.labelNotes || {})[p.label] || '')}</p>
+      ${p.label ? `<p class="honesty"><b>${esc(p.label)}</b>${esc(p.labelNote || (site.labelNotes || {})[p.label] || '')}</p>` : ''}
     </aside>
   </div>
   <figure class="p-cover" style="margin:0">
     <img src="${coverSrc}" alt="${esc(p.coverAlt || p.title)}" fetchpriority="high" decoding="async">
-    <figcaption class="figcap"><span>Fig. 1 &#183; ${esc(p.short)}</span><span>${esc(p.label)}</span></figcaption>
+    <figcaption class="figcap"><span>Fig. 1 &#183; ${esc(p.short)}</span>${p.label ? `<span>${esc(p.label)}</span>` : ''}</figcaption>
   </figure>
 ${gallery}${feats}${snip}${reading}
   <nav class="pager" aria-label="More work">
@@ -408,7 +411,7 @@ ${gallery}${feats}${snip}${reading}
   </nav>
 </div>
 </main>
-` + contact('Want something like this?', 'Email me the job. You get a free sample first. Most jobs are done within 24 hours once I have the brief and the files.') + footer('../../');
+` + contact('Want something like this?', "Email me the job and we can talk it through.") + footer('../../');
 }
 
 // ---------- write ----------

@@ -19,7 +19,6 @@ Small-business website and landing-page asks, including bakery, cafe and other l
 - Preorder-for-pickup section
 - Hours and location block
 - Self-hosted fonts (Fraunces, DM Sans)
-- Concept-demo labeling in the page title and description
 
 ## Honesty
 

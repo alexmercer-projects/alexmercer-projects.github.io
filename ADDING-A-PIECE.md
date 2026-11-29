@@ -37,9 +37,8 @@ All file paths are relative to `pieces/`, so they start with the folder name.
 | `title` | The full title on the project page. | `"Maple Street Diner: a one-page menu site"` |
 | `short` | The short title on the homepage card. | `"Diner menu site"` |
 | `category` | Drives the filter chips. Use one of the existing ones (Website, WordPress, Writing, Technical writing, Ads, Spreadsheet, SEO, VA, Automation) or a new one. | `"Website"` |
-| `label` | The honesty label. Use `"Concept demo"` for anything made for a made-up business, and `"Spec sample"` for unpublished writing. | `"Concept demo"` |
 | `folder` | The folder name inside `pieces/`. | `"maple-street-menu"` |
-| `summary` | Two or three plain sentences, in first person where it fits. Shown on the project page and used as the page description. | |
+| `summary` | Two or three plain sentences that describe the work. Do not write it in first person, and do not start with "I". Shown on the project page and used as the page description. | |
 | `cover` | The card image. | `"maple-street-menu/cover.webp"` |
 
 ### Usually filled in
@@ -63,6 +62,7 @@ All file paths are relative to `pieces/`, so they start with the folder name.
 | `snippets` | Code or output to show on the page: `{ "file": "...", "lines": [1, 30], "caption": "..." }`. `lines` is optional. |
 | `extraLinks` | More buttons next to the demo button: `{ "label": "Before site", "href": "<folder>/demo/before/index.html" }`. |
 | `galleryStyle` | `"ads"` for tall ad images, `"pages"` for document pages. Leave it out for screenshots. |
+| `label` | Use `"Spec sample"` only for unpublished writing. Leave it off everything else. The work page already explains that some pieces are client work and some were built to show what Alex can do. |
 | `labelNote` | Replaces the standard honesty note under the buttons, when the standard one does not fit the piece. |
 | `featured` | Optional, and currently unused. Set `true` on at most one piece to show it large above the grid as "Fig. 1". If no piece is featured, the homepage has no featured block and every piece appears in the grid, including in All. Needs `coverWide`, `featuredTitle` and `featuredLine`. |
 | `coverWide` | A 1600 x 1000 image for the featured slot, only needed if that piece is featured. |
@@ -73,14 +73,14 @@ All file paths are relative to `pieces/`, so they start with the folder name.
 
 - 1200 x 900 pixels (4:3), saved as `.webp`, ideally under 150 KB.
 - Show the actual work: the page, the sheet, the ad, the first lines of the writing. Not a stock photo, not a logo.
-- Start the screenshot below the demo's "Concept demo" notice bar. The card already carries the Concept demo tag, and the bar stays inside the live demo.
+- Start the screenshot below any notice bar at the top of the live preview. The bar stays inside the live preview, and the card should not repeat it.
 - Any free converter works. With the `cwebp` tool: `cwebp -q 82 -resize 1200 900 cover.png -o cover.webp`.
 
 ## The demo
 
 - A demo should be a plain folder with an `index.html` and relative links, so it works from any address.
-- Put `<meta name="robots" content="noindex">` in the `<head>` of every page for a made-up business. GitHub Pages can't send headers, so this tag is the only thing keeping those pages out of search results.
-- Add the black "Concept demo" bar at the top of the page, with a link back. Copy the `am-demo-bar` line from any existing demo and change the sentence. From `demo/index.html`, the link back to the project page is `../index.html`.
+- Put `<meta name="robots" content="noindex">` in the `<head>` of every live preview page that should stay out of search results. GitHub Pages can't send headers, so this tag is the only thing keeping those pages out of search results.
+- Existing previews keep the notice bar at the top of the page, with a link back. If you add a new preview and keep that bar, copy the `am-demo-bar` line from any existing preview and change the sentence. From `demo/index.html`, the link back to the project page is `../index.html`.
 - Placeholder contact details only: 555 phone numbers and example.com addresses.
 
 ## Writing samples as PDFs (optional)
@@ -96,7 +96,7 @@ The site build itself does not need Playwright.
 
 ## Before you publish a new piece
 
-- Is it labelled "Concept demo" or "Spec sample"?
+- If it is unpublished writing, is it labelled "Spec sample"? Leave the label off otherwise, and do not call any piece a client job in the summary.
 - No real client names, logos, results, ratings or testimonials, and no "trusted by".
 - No prices except "From $20 / article" and "From $175 / ad set". Everything else is "Quoted per job".
 - No em dashes in the copy.
