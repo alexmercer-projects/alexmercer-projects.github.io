@@ -44,7 +44,7 @@ Notes:
 
 ## Honesty rules the site follows
 
-Every piece is labelled "Concept demo" (made-up business) or "Spec sample" (unpublished writing). No client names, logos, ratings, results or testimonials. Only two prices appear: "From $20 / article" and "From $175 / ad set". The only contact is the email link. See `ADDING-A-PIECE.md` before adding anything.
+Every piece is labelled "Concept demo" (made-up business) or "Spec sample" (unpublished writing). No client names, logos, ratings, results or testimonials. Only two prices appear: "From $20 / article" and "From $175 / ad set". Everything else is quoted per job. A first pass is often free when it is a small slice of the work; a bigger sample starts with a deposit. The only public contact is the email link. See `ADDING-A-PIECE.md` before adding anything.
 
 ## Licenses
 

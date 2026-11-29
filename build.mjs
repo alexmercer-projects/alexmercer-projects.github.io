@@ -139,7 +139,7 @@ function contact(heading, line) {
 
 const footer = (root) => `<footer class="site-footer">
   <div class="wrap">
-    <span>${esc(site.business)} &#183; US-based &#183; <a href="${mailto}">${esc(site.email)}</a></span>
+    <span>${esc(site.name)} &#183; US-based &#183; <a href="${mailto}">${esc(site.email)}</a></span>
     <span>Concept demos use made-up businesses and example data. Spec samples are unpublished.</span>
   </div>
 </footer>
@@ -173,17 +173,19 @@ function card(p, n) {
 </li>`;
 }
 
-// Services table rows: [service, typical job, free sample, fixed price or '' for "Quoted per job", extra class].
+// Services table rows: [service, typical job, first-pass line, fixed price or '' for "Quoted per job", extra class].
 // Only two fixed prices are allowed on the site. Everything else is quoted per job.
+// A first pass is often free when it is a small slice. A bigger sample starts with a deposit.
 const SERVICES = [
+  ['Websites', 'A one-pager or a small multi-page site for a trade, shop, practice or group, plus WordPress and Shopify fixes. It works on phones and has tap-to-call or a contact link. A simple site usually takes a few days.', 'The top of your homepage, on desktop and phone, when that is a small first look.', ''],
+  ['Small apps and fixes', 'Bug fixes, small web apps, and getting a half-finished site or app actually working. Scripts too, when a little code will save you the manual work.', "I'll look at what you have and fix a small, visible issue, or sketch the first screen.", ''],
+  ['Automations', 'Moving orders or data between tools, quote or intake forms that file themselves, inbox and calendar setup, voice notes turned into tasks.', 'One working step, tested on your files, when that is a small slice of the job.', ''],
+  ['Spreadsheets', 'A budget, payment log or job tracker in Excel or Google Sheets.', 'One working tab, built around your own columns.', ''],
+  ['Writing', 'Articles, listings, video scripts, posting plans, and other copy.', 'The opening section, or the first 30 seconds of a script.', ''],
   ['WordPress formatting', 'Get a batch of drafts live, with headings, images and SEO fields, once the copy and images are ready.', 'One of your posts, formatted and ready to publish.', 'From $20 / article'],
   ['Facebook &amp; Instagram ads', 'Six feed ads with headlines and captions, plus a 15-second Reel script.', 'Two of the six ads, with headlines and captions.', 'From $175 / ad set'],
-  ['Small-business websites', 'A one-pager for a trade, shop, nonprofit or community group, plus WordPress and Shopify fixes. It works on phones and has tap-to-call or a contact link. Usually 2 to 3 days.', 'The top section of your homepage, on desktop and phone.', ''],
-  ['Spreadsheets &amp; dashboards', 'A budget, payment log or job tracker in Excel or Google Sheets.', 'One working tab, built around your own columns.', ''],
-  ['Writing &amp; scripts', 'Video and YouTube scripts, listings, posting plans and articles.', 'The opening section, or the first 30 seconds of a script.', ''],
-  ['Automations &amp; admin', 'Moving orders or data between tools, trackers, voice notes to tasks, inbox and calendar setup.', 'One working step of the setup, tested on your files.', ''],
-  ['Something else?', "If it's done on a computer, I can probably help. Data cleanup, file conversions, automations, research, fixing a broken page. Send it over and I'll tell you straight if it's a fit.", '', '', 'service--else'],
-];
+  ['Something else?', "If it's done on a computer, I can probably help. Data cleanup, file conversions, research, fixing a broken page. Send it over and I'll tell you straight if it's a fit.", '', '', 'service--else'],
+]
 
 function homepage() {
   const counts = {};
@@ -201,8 +203,8 @@ function homepage() {
   const fDl = featured ? ((featured.downloads || []).find((d) => /\.xlsx$/i.test(dlName(d))) || (featured.downloads || [])[0]) : null;
 
   return head({
-    title: `${site.name} · websites, spreadsheets, ads and writing`,
-    description: 'Alex Mercer is a US-based freelancer who builds small-business websites, spreadsheets, ads and writing. You get a free sample first. Most jobs are done within 24 hours.',
+    title: `${site.name} · websites, small apps, and automations`,
+    description: "I'm Alex, a US-based freelancer. I build websites, small apps, and automations, and I also write, make spreadsheets, and run ads. Email me the job. I can usually start the same day.",
     root: '', canonical: '/', image: '/assets/og.png',
   }) + `
 <main id="main">
@@ -211,8 +213,8 @@ function homepage() {
     <div class="hero__grid${featured ? '' : ' hero__grid--plain'}">
       <div class="hero__copy">
         <p class="eyebrow label"><i aria-hidden="true"></i>Freelancer &#183; US-based &#183; Available now</p>
-        <h1 id="hero-title">I build websites, spreadsheets, ads and writing for small businesses.</h1>
-        <p class="hero__intro">I'm Alex. Email me the job and I can usually start the same day.</p>
+        <h1 id="hero-title">I build websites, small apps, and automations.</h1>
+        <p class="hero__intro">I'm Alex. I also write, make spreadsheets, and run ads when that's the job. Email me what you need and I can usually start the same day.</p>
       </div>
 
       ${featured ? `<figure class="featured">
@@ -239,8 +241,8 @@ function homepage() {
         <h2 class="label steps-head">How it works</h2>
         <ol class="steps">
           <li><span class="num" aria-hidden="true">01</span><span class="txt">Email me the job.<small>Say what you need and attach any files you have.</small></span></li>
-          <li><span class="num" aria-hidden="true">02</span><span class="txt">See a free sample.<small>Before you pay anything. If the sample isn't right, you don't owe anything.</small></span></li>
-          <li><span class="num" aria-hidden="true">03</span><span class="txt">Approve it and I finish the rest.<small>Most jobs within 24 hours. Bigger jobs are quoted up front.</small></span></li>
+          <li><span class="num" aria-hidden="true">02</span><span class="txt">I'll start with a free first pass when I can.<small>If what you want is a bigger piece of work, I'll ask for a deposit before I start it.</small></span></li>
+          <li><span class="num" aria-hidden="true">03</span><span class="txt">Then I finish the rest.<small>Small jobs often wrap up in a day or two. Bigger ones get a quote up front.</small></span></li>
         </ol>
       </div>
     </div>
@@ -257,8 +259,8 @@ function homepage() {
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="label" style="color:var(--muted);margin-bottom:8px">Index of work &#183; ${pieces.length} items</p>
-        <h2 id="work-title">The work is the sample.</h2>
+        <p class="label" style="color:var(--muted);margin-bottom:8px">Work &#183; ${pieces.length} pieces</p>
+        <h2 id="work-title">Here's some of the work.</h2>
       </div>
     </div>
 
@@ -270,7 +272,7 @@ ${pieces.map((p, i) => card(p, i + 1)).join('\n')}
     </ul>
     <p id="grid-status" class="grid-status label" role="status" aria-live="polite"></p>
     <div class="more" id="more">
-      <button class="btn" type="button" aria-controls="work-grid" aria-expanded="false" data-less="Show less &#8593;">Show all ${pieces.length} items ${icon.down}</button>
+      <button class="btn" type="button" aria-controls="work-grid" aria-expanded="false" data-less="Show less &#8593;">Show all ${pieces.length} pieces ${icon.down}</button>
     </div>
   </div>
 </section>
@@ -278,12 +280,15 @@ ${pieces.map((p, i) => card(p, i + 1)).join('\n')}
 <section class="section" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="services-title">Services</h2>
+      <div>
+        <h2 id="services-title">Services</h2>
+        <p class="note">On a small job I'll usually do a free first pass so you can see how I work. If the sample you want is a bigger chunk, I'll ask for a deposit first.</p>
+      </div>
       <p class="label price-note">Anything without a price is quoted per job.</p>
     </div>
     <div class="services">
       <div class="services-head label" aria-hidden="true"><span>Service</span><span>Typical job</span><span style="text-align:right">Price</span></div>
-      ${SERVICES.map(([name, job, sample, price, extra]) => `<div class="service${extra ? ' ' + extra : ''}"${extra ? ' id="something-else"' : ''}><h3>${name}</h3><div class="service__job"><p>${job}</p>${sample ? `<p class="sample"><b>Free sample.</b> ${sample}</p>` : ''}</div><p class="price${price ? '' : ' quoted'}">${price || 'Quoted per job'}</p></div>`).join('\n      ')}
+      ${SERVICES.map(([name, job, sample, price, extra]) => `<div class="service${extra ? ' ' + extra : ''}"${extra ? ' id="something-else"' : ''}><h3>${name}</h3><div class="service__job"><p>${job}</p>${sample ? `<p class="sample"><b>First pass.</b> ${sample}</p>` : ''}</div><p class="price${price ? '' : ' quoted'}">${price || 'Quoted per job'}</p></div>`).join('\n      ')}
     </div>
   </div>
 </section>
@@ -292,16 +297,17 @@ ${pieces.map((p, i) => card(p, i + 1)).join('\n')}
   <div class="wrap about__grid">
     <h2 id="about-title">About</h2>
     <div class="about__body">
-      <p class="about__lead">I'm Alex, a US-based freelancer. I build small websites, write and format copy, and make spreadsheets and ads. I work by email and can usually start the same day.</p>
+      <p class="about__lead">I'm Alex, a US-based freelancer. I build websites, small apps, and automations, and I take on writing, spreadsheets, and ads when that's what you need. I work by email, keep flexible hours including evenings and weekends, and I can usually start the same day.</p>
       <dl class="expect">
         <div><dt>Replies</dt><dd>I usually reply the same day.</dd></div>
+        <div><dt>Turnaround</dt><dd>Small jobs often take a day or two. I'll quote bigger ones before I start.</dd></div>
         <div><dt>Your files</dt><dd>You own the finished files once it's paid for, and small revisions are included.</dd></div>
       </dl>
     </div>
   </div>
 </section>
 </main>
-` + contact('Got a specific job?', 'Email me the brief and any files and I will get started.') + footer('');
+` + contact('Got a specific job?', "Email me what you need and any files you have. I'll tell you how I'd start, including whether a free first pass makes sense or we should begin with a deposit.") + footer('');
 }
 
 // ---------- project page ----------
@@ -383,7 +389,7 @@ ${markdown(fs.readFileSync(path.join(PIECES_DIR, p.reading), 'utf8'), { headingO
   }) + `
 <main id="main">
 <div class="wrap">
-  <nav class="crumbs label" aria-label="Breadcrumb"><a href="../../index.html#work">Index of work</a><span aria-hidden="true">/</span><span>N&#186; ${pad(n)} &#183; ${esc(p.short)}</span></nav>
+  <nav class="crumbs label" aria-label="Breadcrumb"><a href="../../index.html#work">All the work</a><span aria-hidden="true">/</span><span>N&#186; ${pad(n)} &#183; ${esc(p.short)}</span></nav>
   <div class="p-head">
     <div>
       <p class="p-meta"><span class="tag">N&#186; ${pad(n)}</span><span class="tag">${esc(p.category)}</span><span class="tag tag--label">${esc(p.label)}</span></p>
@@ -408,7 +414,7 @@ ${gallery}${feats}${snip}${reading}
   </nav>
 </div>
 </main>
-` + contact('Want something like this?', 'Email me the job. You get a free sample first. Most jobs are done within 24 hours once I have the brief and the files.') + footer('../../');
+` + contact('Want something like this?', "Email me the job. I'll start with a free first pass when it's a small slice of the work. If you need a bigger look first, I'll ask for a deposit.") + footer('../../');
 }
 
 // ---------- write ----------
