@@ -17,7 +17,7 @@ Charities, nonprofits and anyone who needs a designed annual report, review or i
 - 16-page A4 print-ready tagged PDF, with maps, charts and figures drawn as SVG
 - A web viewer that shows the report as booklet spreads, with a keyboard-friendly page reader
 - Notes on the page grid, type scale, colour palette and contrast
-- Every figure marked as example data, and a fictional charity number on the finances page
+- Every figure marked as example data, and a placeholder charity number on the finances page
 
 ## Honesty
 

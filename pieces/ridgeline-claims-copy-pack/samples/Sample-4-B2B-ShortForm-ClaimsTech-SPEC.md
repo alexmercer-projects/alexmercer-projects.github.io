@@ -1,5 +1,5 @@
 # SPEC SAMPLE: not client work
-B2B short-form copy pack for a fictional claims-workflow SaaS ("Ridgeline Claims"), written to show range across email, web, social and sales-sheet formats. AP style. Audience: VP of Claims / COO at a regional property insurer.
+B2B short-form copy pack for a claims-workflow SaaS ("Ridgeline Claims"), written to show range across email, web, social and sales-sheet formats. AP style. Audience: VP of Claims / COO at a regional property insurer.
 
 ## 1. Outbound marketing email (cold-to-warm nurture, ~140 words)
 **Subject:** Hail season ends. The backlog doesn't.
@@ -41,4 +41,4 @@ Worth a look?
 - **What leaders get:** A daily view of open CAT files by age, adjuster and status, in one screen.
 
 ---
-Note: Ridgeline Claims is fictional. Pilot language is illustrative and makes no performance claims.
+Note: Pilot language is illustrative and makes no performance claims.

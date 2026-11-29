@@ -35,7 +35,7 @@ const icon = {
 };
 
 // ---------- validate ----------
-const REQUIRED = ['id', 'title', 'short', 'category', 'label', 'folder', 'summary', 'cover'];
+const REQUIRED = ['id', 'title', 'short', 'category', 'folder', 'summary', 'cover'];
 const ids = new Set();
 pieces.forEach((p, i) => {
   for (const k of REQUIRED) if (!p[k]) fail(`piece #${i + 1} (${p.id || 'no id'}) is missing "${k}" in pieces.json`);
@@ -140,7 +140,6 @@ function contact(heading, line) {
 const footer = (root) => `<footer class="site-footer">
   <div class="wrap">
     <span>${esc(site.name)} &#183; US-based &#183; <a href="${mailto}">${esc(site.email)}</a></span>
-    <span>Concept demos use made-up businesses and example data. Spec samples are unpublished.</span>
   </div>
 </footer>
 </body>
@@ -165,7 +164,7 @@ function card(p, n) {
   const cover = `work/${p.id}/img/cover.webp`;
   return `<li data-group="${esc(groupOf(p.category))}"${featured && p === featured ? ' data-featured' : ''}>
   <a class="card" href="work/${p.id}/index.html">
-    <span class="card__meta label"><span>N&#186; ${pad(n)} &#183; ${esc(p.category)}</span><span class="lab">${esc(p.label)}</span></span>
+    <span class="card__meta label"><span>N&#186; ${pad(n)} &#183; ${esc(p.category)}</span>${p.label ? `<span class="lab">${esc(p.label)}</span>` : ''}</span>
     <img src="${cover}" alt="${esc(p.coverAlt || p.title)}" width="1200" height="900" loading="lazy" decoding="async">
     <span class="card__body"><span class="card__title">${esc(p.title)}</span><span class="card__sum">${esc(p.summary)}</span></span>
     <span class="card__foot">${exts.map((e) => `<span>${esc(e)}</span>`).join('')}</span>
@@ -226,7 +225,7 @@ function homepage() {
         </a>
         <figcaption class="featured__cap">
           <div>
-            <p class="featured__l1 label"><span class="fig">Fig. 1</span>N&#186; ${pad(fn)} &#183; ${esc(featured.category)} &#183; ${esc(featured.label)}</p>
+            <p class="featured__l1 label"><span class="fig">Fig. 1</span>N&#186; ${pad(fn)} &#183; ${esc(featured.category)}${featured.label ? ` &#183; ${esc(featured.label)}` : ''}</p>
             <p class="featured__l2"><a href="work/${featured.id}/index.html">${esc(featured.featuredTitle || featured.title)}.</a> ${esc(featured.featuredLine || featured.summary)}</p>
           </div>
           <div class="featured__actions">
@@ -261,6 +260,7 @@ function homepage() {
       <div>
         <p class="label" style="color:var(--muted);margin-bottom:8px">Work &#183; ${pieces.length} pieces</p>
         <h2 id="work-title">Here's some of the work.</h2>
+        <p class="note">Some client work, and some projects I built to show what I can do.</p>
       </div>
     </div>
 
@@ -372,7 +372,7 @@ function projectPage(p, i) {
   <section class="p-section" id="read" aria-labelledby="r-title">
     <h2 id="r-title">${esc(p.readingTitle || 'Read the sample')}</h2>
     <article class="reading">
-      <div class="reading__bar label"><span>${esc(p.short)}</span><span>${esc(p.label)}</span></div>
+      <div class="reading__bar label"><span>${esc(p.short)}</span>${p.label ? `<span>${esc(p.label)}</span>` : ''}</div>
       <div class="prose">
 ${markdown(fs.readFileSync(path.join(PIECES_DIR, p.reading), 'utf8'), { headingOffset: 1 })}
       </div>
@@ -389,7 +389,7 @@ ${markdown(fs.readFileSync(path.join(PIECES_DIR, p.reading), 'utf8'), { headingO
   <nav class="crumbs label" aria-label="Breadcrumb"><a href="../../index.html#work">All the work</a><span aria-hidden="true">/</span><span>N&#186; ${pad(n)} &#183; ${esc(p.short)}</span></nav>
   <div class="p-head">
     <div>
-      <p class="p-meta"><span class="tag">N&#186; ${pad(n)}</span><span class="tag">${esc(p.category)}</span><span class="tag tag--label">${esc(p.label)}</span></p>
+      <p class="p-meta"><span class="tag">N&#186; ${pad(n)}</span><span class="tag">${esc(p.category)}</span>${p.label ? `<span class="tag tag--label">${esc(p.label)}</span>` : ''}</p>
       <h1>${esc(p.title)}</h1>
       <p class="p-summary">${esc(p.summary)}</p>
     </div>
@@ -397,12 +397,12 @@ ${markdown(fs.readFileSync(path.join(PIECES_DIR, p.reading), 'utf8'), { headingO
       <div class="p-actions">
         ${actions.join('\n        ')}
       </div>
-      <p class="honesty"><b>${esc(p.label)}</b>${esc(p.labelNote || (site.labelNotes || {})[p.label] || '')}</p>
+      ${p.label ? `<p class="honesty"><b>${esc(p.label)}</b>${esc(p.labelNote || (site.labelNotes || {})[p.label] || '')}</p>` : ''}
     </aside>
   </div>
   <figure class="p-cover" style="margin:0">
     <img src="${coverSrc}" alt="${esc(p.coverAlt || p.title)}" fetchpriority="high" decoding="async">
-    <figcaption class="figcap"><span>Fig. 1 &#183; ${esc(p.short)}</span><span>${esc(p.label)}</span></figcaption>
+    <figcaption class="figcap"><span>Fig. 1 &#183; ${esc(p.short)}</span>${p.label ? `<span>${esc(p.label)}</span>` : ''}</figcaption>
   </figure>
 ${gallery}${feats}${snip}${reading}
   <nav class="pager" aria-label="More work">
