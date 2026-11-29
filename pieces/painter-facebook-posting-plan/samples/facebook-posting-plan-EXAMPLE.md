@@ -1,5 +1,5 @@
 # Facebook Posting Plan: [Business Name] Painting (Boise / Treasure Valley)
-*Free sample, one page. Bracketed items get filled in once you send your business name, page link and main job types.*
+*A one-page plan. Bracketed items get filled in once you send your business name, page link and main job types.*
 
 ## The goal
 Every post should do one of two things: show your work, or show you're someone a homeowner can trust in their house. Skip the generic "Call us today!" graphics; people scroll past them.

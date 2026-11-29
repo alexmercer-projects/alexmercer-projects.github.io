@@ -173,17 +173,17 @@ function card(p, n) {
 </li>`;
 }
 
-// Services table rows: [service, typical job, first-pass line, fixed price or '' for "Quoted per job", extra class].
+// Services table rows: [service, typical job, unused, fixed price or '' for "Quoted per job", extra class].
 // Only two fixed prices are allowed on the site. Everything else is quoted per job.
-// A first pass is often free when it is a small slice. A bigger sample starts with a deposit.
+// How we start a job is in the README. Do not put those terms on the public pages.
 const SERVICES = [
-  ['Websites', 'A one-pager or a small multi-page site for a trade, shop, practice or group, plus WordPress and Shopify fixes. It works on phones and has tap-to-call or a contact link. A simple site usually takes a few days.', 'The top of your homepage, on desktop and phone, when that is a small first look.', ''],
-  ['Small apps and fixes', 'Bug fixes, small web apps, and getting a half-finished site or app actually working. Scripts too, when a little code will save you the manual work.', "I'll look at what you have and fix a small, visible issue, or sketch the first screen.", ''],
-  ['Automations', 'Moving orders or data between tools, quote or intake forms that file themselves, inbox and calendar setup, voice notes turned into tasks.', 'One working step, tested on your files, when that is a small slice of the job.', ''],
-  ['Spreadsheets', 'A budget, payment log or job tracker in Excel or Google Sheets.', 'One working tab, built around your own columns.', ''],
-  ['Writing', 'Articles, listings, video scripts, posting plans, and other copy.', 'The opening section, or the first 30 seconds of a script.', ''],
-  ['WordPress formatting', 'Get a batch of drafts live, with headings, images and SEO fields, once the copy and images are ready.', 'One of your posts, formatted and ready to publish.', 'From $20 / article'],
-  ['Facebook &amp; Instagram ads', 'Six feed ads with headlines and captions, plus a 15-second Reel script.', 'Two of the six ads, with headlines and captions.', 'From $175 / ad set'],
+  ['Websites', 'A one-pager or a small multi-page site for a trade, shop, practice or group, plus WordPress and Shopify fixes. It works on phones and has tap-to-call or a contact link. A simple site usually takes a few days.', '', ''],
+  ['Small apps and fixes', 'Bug fixes, small web apps, and getting a half-finished site or app actually working. Scripts too, when a little code will save you the manual work.', '', ''],
+  ['Automations', 'Moving orders or data between tools, quote or intake forms that file themselves, inbox and calendar setup, voice notes turned into tasks.', '', ''],
+  ['Spreadsheets', 'A budget, payment log or job tracker in Excel or Google Sheets.', '', ''],
+  ['Writing', 'Articles, listings, video scripts, posting plans, and other copy.', '', ''],
+  ['WordPress formatting', 'I get a batch of drafts live, with headings, images and SEO fields, once the copy and images are ready.', '', 'From $20 / article'],
+  ['Facebook &amp; Instagram ads', 'Six feed ads with headlines and captions, plus a 15-second Reel script.', '', 'From $175 / ad set'],
   ['Something else?', "If it's done on a computer, I can probably help. Data cleanup, file conversions, research, fixing a broken page. Send it over and I'll tell you straight if it's a fit.", '', '', 'service--else'],
 ]
 
@@ -241,7 +241,7 @@ function homepage() {
         <h2 class="label steps-head">How it works</h2>
         <ol class="steps">
           <li><span class="num" aria-hidden="true">01</span><span class="txt">Email me the job.<small>Say what you need and attach any files you have.</small></span></li>
-          <li><span class="num" aria-hidden="true">02</span><span class="txt">I'll start with a free first pass when I can.<small>If what you want is a bigger piece of work, I'll ask for a deposit before I start it.</small></span></li>
+          <li><span class="num" aria-hidden="true">02</span><span class="txt">We'll talk it through.<small>I'll write back with how I'd approach it, and any questions I have.</small></span></li>
           <li><span class="num" aria-hidden="true">03</span><span class="txt">Then I finish the rest.<small>Small jobs often wrap up in a day or two. Bigger ones get a quote up front.</small></span></li>
         </ol>
       </div>
@@ -280,15 +280,12 @@ ${pieces.map((p, i) => card(p, i + 1)).join('\n')}
 <section class="section" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="section-head">
-      <div>
-        <h2 id="services-title">Services</h2>
-        <p class="note">On a small job I'll usually do a free first pass so you can see how I work. If the sample you want is a bigger chunk, I'll ask for a deposit first.</p>
-      </div>
+      <h2 id="services-title">Services</h2>
       <p class="label price-note">Anything without a price is quoted per job.</p>
     </div>
     <div class="services">
       <div class="services-head label" aria-hidden="true"><span>Service</span><span>Typical job</span><span style="text-align:right">Price</span></div>
-      ${SERVICES.map(([name, job, sample, price, extra]) => `<div class="service${extra ? ' ' + extra : ''}"${extra ? ' id="something-else"' : ''}><h3>${name}</h3><div class="service__job"><p>${job}</p>${sample ? `<p class="sample"><b>First pass.</b> ${sample}</p>` : ''}</div><p class="price${price ? '' : ' quoted'}">${price || 'Quoted per job'}</p></div>`).join('\n      ')}
+      ${SERVICES.map(([name, job, _sample, price, extra]) => `<div class="service${extra ? ' ' + extra : ''}"${extra ? ' id="something-else"' : ''}><h3>${name}</h3><div class="service__job"><p>${job}</p></div><p class="price${price ? '' : ' quoted'}">${price || 'Quoted per job'}</p></div>`).join('\n      ')}
     </div>
   </div>
 </section>
@@ -297,7 +294,7 @@ ${pieces.map((p, i) => card(p, i + 1)).join('\n')}
   <div class="wrap about__grid">
     <h2 id="about-title">About</h2>
     <div class="about__body">
-      <p class="about__lead">I'm Alex, a US-based freelancer. I build websites, small apps, and automations, and I take on writing, spreadsheets, and ads when that's what you need. I work by email, keep flexible hours including evenings and weekends, and I can usually start the same day.</p>
+      <p class="about__lead">I'm Alex, a US-based freelancer. I build websites, small apps, and automations, and I take on writing, spreadsheets, and ads when that's what you need. I work by email, keep flexible hours including evenings and weekends, and I can usually start the same day. Happy to show you a quick example first if that helps.</p>
       <dl class="expect">
         <div><dt>Replies</dt><dd>I usually reply the same day.</dd></div>
         <div><dt>Turnaround</dt><dd>Small jobs often take a day or two. I'll quote bigger ones before I start.</dd></div>
@@ -307,7 +304,7 @@ ${pieces.map((p, i) => card(p, i + 1)).join('\n')}
   </div>
 </section>
 </main>
-` + contact('Got a specific job?', "Email me what you need and any files you have. I'll tell you how I'd start, including whether a free first pass makes sense or we should begin with a deposit.") + footer('');
+` + contact('Got a job in mind?', "Email me what you need and any files you have. I'll write back and we can talk it through.") + footer('');
 }
 
 // ---------- project page ----------
@@ -414,7 +411,7 @@ ${gallery}${feats}${snip}${reading}
   </nav>
 </div>
 </main>
-` + contact('Want something like this?', "Email me the job. I'll start with a free first pass when it's a small slice of the work. If you need a bigger look first, I'll ask for a deposit.") + footer('../../');
+` + contact('Want something like this?', "Email me the job and we can talk it through.") + footer('../../');
 }
 
 // ---------- write ----------
