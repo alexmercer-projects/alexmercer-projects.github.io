@@ -1,0 +1,10 @@
+Geist and Geist Mono (c) 2024 Vercel, in collaboration with basement.studio (https://github.com/vercel/geist-font)
+Instrument Serif (c) 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+Space Grotesk (c) 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+All four are licensed under the SIL Open Font License, Version 1.1.
+The full license text is at https://openfontlicense.org/open-font-license-official-text/
+
+The files here are subsets (Latin only) converted to WOFF2.
+The Larchyard wordmark starts from Space Grotesk Bold outlines, respaced by hand.
+The "old logo" drawing uses outlines from Bree Serif (c) 2011 TypeTogether, also under the SIL Open Font License 1.1.
