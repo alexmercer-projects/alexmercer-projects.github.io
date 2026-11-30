@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larchyard: a logo redesign in SVG (concept demo)</title>
+<meta name="description" content="A logo redesign for a made-up open source app: a mark drawn on a 48 unit grid, a separate 16 px version, lockups, colors with contrast checks, and a kit of SVG, PNG and ICO files.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="png/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="png/larchyard-app-icon-180.png">
+<meta property="og:title" content="Larchyard: a logo redesign in SVG">
+<meta property="og:description" content="A mark that holds up from a 16 px browser tab to a sticker. Concept demo.">
+<meta property="og:image" content="png/larchyard-social-preview.png">
+<link rel="preload" href="fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSerif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="am-demo-bar" role="note"><b>Concept demo by Alex Mercer.</b> Larchyard is a made-up open source project, and this isn't client work. <a href="../index.html">Back to Alex Mercer's portfolio</a></div>
+
+<header class="top">
+  <a class="top-brand" href="#top" aria-label="Larchyard logo redesign, top of page"><img src="logo/larchyard-mark-color.svg" width="22" height="22" alt=""> Larchyard <span>logo redesign</span></a>
+  <nav class="top-nav" aria-label="Sections">
+    <a href="#problem">Old logo</a><a href="#directions">Directions</a><a href="#build">Construction</a><a href="#small">16 px</a><a href="#color">Color</a><a href="#use">In use</a><a href="#files">Files</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Logo redesign · SVG kit · 2026</p>
+    <h1>A logo that still works at <em>16&nbsp;pixels.</em></h1>
+    <p class="lede">Larchyard is a made-up open source app for tracking stock, orders and invoices in small workshops. Its old logo was a gradient tree, a cardboard box and the name, all in one picture. I redrew it as a small set of SVG files that hold up everywhere from a browser tab to a laser-cut sign.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="downloads/larchyard-logo-kit.zip" download>Download the logo kit <span class="btn-meta" data-size="downloads/larchyard-logo-kit.zip"></span></a>
+      <a class="btn" href="https://github.com/alexmercer-projects/larchyard-logo-redesign">Source on GitHub</a>
+    </div>
+    <dl class="hero-facts">
+      <div><dt>Files</dt><dd id="fact-files">35</dd></div>
+      <div><dt>Colors</dt><dd>4</dd></div>
+      <div><dt>Smallest size</dt><dd>16 px</dd></div>
+      <div><dt>Checks passing</dt><dd id="fact-checks">all</dd></div>
+    </dl>
+  </div>
+  <figure class="compare" id="compare">
+    <div class="compare-pane compare-after"><img src="logo/larchyard-horizontal-color.svg" alt="The new Larchyard logo: a green rounded square with three stacked planks and a short trunk, next to the word larchyard"></div>
+    <div class="compare-pane compare-before" aria-hidden="true"><img src="img/old-logo.svg" alt=""></div>
+    <div class="compare-handle" aria-hidden="true"><span></span></div>
+    <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Slide between the old logo and the new one">
+    <figcaption><span>Before</span><span>After</span></figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="problem">
+  <header class="sec-head"><p class="num">01</p><h2>What was wrong with the old one</h2><p>The project is made up, but the problems are the ones most homegrown logos have.</p></header>
+  <div class="problem">
+    <figure class="problem-art">
+      <img src="img/old-logo.svg" alt="The old logo: a blue to green gradient circle holding a clip-art pine tree and a cardboard box, next to the word LarchYard in a slab serif with a white outline and drop shadow, and ERP SYSTEM underneath">
+      <div class="problem-tiny">
+        <div><img src="img/compare-old-16.png" width="16" height="16" alt="The old icon at 16 pixels: a blurry teal circle"><span>Actual 16 px</span></div>
+        <div><img class="pix" src="img/compare-old-16.png" width="96" height="96" alt="The same 16 pixel icon blown up: the tree is a green smear"><span>Same pixels, 6×</span></div>
+      </div>
+    </figure>
+    <ol class="problem-list">
+      <li><b>Seven colors and two gradients.</b> It can't be printed in one color, stamped, embroidered or cut from vinyl.</li>
+      <li><b>The name is part of the picture.</b> There's no icon on its own, so the favicon was the whole circle shrunk down.</li>
+      <li><b>At 16 px the tree turns into a smudge.</b> The tab icon is a teal dot with no shape you'd recognize.</li>
+      <li><b>Thin outline and drop shadow.</b> The white edge disappears on light pages and the shadow muddies dark ones.</li>
+      <li><b>"ERP SYSTEM" at 13 px.</b> It's unreadable below about 300 px wide, which is almost everywhere it's used.</li>
+    </ol>
+  </div>
+  <div class="brief">
+    <h3>The brief I wrote for it</h3>
+    <ul>
+      <li>Reads at 16 px in a browser tab, and at 1 inch on a sticker.</li>
+      <li>Works in one color, for stamps, receipts and laser-cut signs.</li>
+      <li>Looks right on GitHub in both light and dark mode.</li>
+      <li>Stays plain SVG that someone can open and edit in a text editor.</li>
+      <li>Says "workshop" and "stock", not "enterprise software".</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="directions">
+  <header class="sec-head"><p class="num">02</p><h2>Three directions</h2><p>Each one is shown big and at real tab size. The tab size decided it.</p></header>
+  <div class="dirs">
+    <article class="dir">
+      <div class="dir-art"><img src="img/direction-a.svg" width="120" height="120" alt="Direction A: a dark square with ruled ledger lines forming an L"></div>
+      <div class="dir-tiny"><img src="img/direction-a.svg" width="16" height="16" alt=""><img src="img/direction-a.svg" width="32" height="32" alt=""></div>
+      <h3>A. Ledger L</h3>
+      <p>Ruled lines make an L, like a stock book. Clever up close, but it reads as "notes app" and the fine lines vanish under 32 px.</p>
+      <p class="verdict no">Dropped</p>
+    </article>
+    <article class="dir">
+      <div class="dir-art"><img src="img/direction-b.svg" width="120" height="120" alt="Direction B: a green circle with a fan of thin larch needles and an amber dot"></div>
+      <div class="dir-tiny"><img src="img/direction-b.svg" width="16" height="16" alt=""><img src="img/direction-b.svg" width="32" height="32" alt=""></div>
+      <h3>B. Needle cluster</h3>
+      <p>A larch grows its needles in little bursts. Pretty, and the most "larch" of the three, but at 16 px it's a fuzzy dot again.</p>
+      <p class="verdict no">Dropped</p>
+    </article>
+    <article class="dir dir-pick">
+      <div class="dir-art"><img src="logo/larchyard-mark-color.svg" width="120" height="120" alt="Direction C: three stacked planks and a trunk forming a tree"></div>
+      <div class="dir-tiny"><img src="logo/larchyard-mark-16px.svg" width="16" height="16" alt=""><img src="logo/larchyard-mark-color.svg" width="32" height="32" alt=""></div>
+      <h3>C. Plank stack</h3>
+      <p>Three planks stacked like a lumber yard, which also make a tree. Four solid shapes, so it survives being tiny, one color or cut out.</p>
+      <p class="verdict yes">Picked</p>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="build">
+  <header class="sec-head"><p class="num">03</p><h2>How the mark is built</h2><p>Everything sits on a 48 unit grid. One plank is 6 units tall, and that's the unit for spacing too.</p></header>
+  <div class="build">
+    <div class="build-stage">
+      <svg id="construct" viewBox="-12 -12 72 72" role="img" aria-label="The mark on its 48 unit grid with measurements"></svg>
+      <div class="build-toggles" role="group" aria-label="Overlays">
+        <button type="button" aria-pressed="true" data-layer="grid">Grid</button>
+        <button type="button" aria-pressed="false" data-layer="dims">Measurements</button>
+        <button type="button" aria-pressed="false" data-layer="space">Clear space</button>
+      </div>
+    </div>
+    <ul class="build-notes">
+      <li><span class="k">Square</span>48 × 48 units, corners 11 units. Rounder than a default app icon so it doesn't look like one.</li>
+      <li><span class="k">Planks</span>14, 24 and 34 units wide, 6 tall, fully round ends. Each one grows by 5 units a side.</li>
+      <li><span class="k">Gaps</span>3 units between every plank. Half a plank, so the stack reads as separate boards.</li>
+      <li><span class="k">Trunk</span>6 × 5 units with small corners, so it reads as a post and not a fourth plank.</li>
+      <li><span class="k">Resin</span>Only the top plank is amber. It's the "new stock" plank and the only accent in the system.</li>
+      <li><span class="k">Clear space</span>One plank height (6 units, 1/8 of the mark) on every side. Nothing goes inside it.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="small">
+  <header class="sec-head"><p class="num">04</p><h2>Drawn again for 16 px</h2><p>Shrinking the master to 16 px puts plank edges between pixels, so they go soft. The small version is drawn on a 16 grid with every edge on a whole pixel.</p></header>
+  <div class="px">
+    <figure>
+      <img class="pix" src="img/compare-master-16.png" width="192" height="192" alt="The master mark scaled to 16 pixels and blown up: plank edges are blurred grey">
+      <figcaption><b>Master, scaled down</b>Rounded ends turn into grey half-pixels.</figcaption>
+    </figure>
+    <figure>
+      <img class="pix" src="img/compare-tuned-16.png" width="192" height="192" alt="The 16 pixel drawing blown up: every plank edge lands on a pixel and stays sharp">
+      <figcaption><b>16 px drawing</b>Square ends, 2 px planks, 1 px gaps. Sharp.</figcaption>
+    </figure>
+    <div class="px-real">
+      <p class="k">Actual size</p>
+      <div class="px-row"><img src="img/compare-master-16.png" width="16" height="16" alt="Master at 16 pixels"><span>Master</span></div>
+      <div class="px-row"><img src="img/compare-tuned-16.png" width="16" height="16" alt="Hand-drawn 16 pixel version"><span>16 px drawing</span></div>
+      <p class="px-note">The kit's <code>favicon.svg</code> and the 16 px layer in <code>favicon.ico</code> both use the small drawing. Everything 24 px and up uses the master.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tight" id="play">
+  <header class="sec-head"><p class="num">05</p><h2>Try it at any size</h2><p>Drag the size and change the background. Below 24 px it switches to the 16 px drawing, the way the favicon does.</p></header>
+  <div class="play">
+    <div class="play-stage" id="play-stage" data-bg="paper">
+      <img id="play-img" src="logo/larchyard-mark-color.svg" width="128" height="128" alt="The Larchyard mark at the chosen size">
+    </div>
+    <div class="play-ctrl">
+      <label for="play-size">Size <output id="play-out">128 px</output></label>
+      <input id="play-size" type="range" min="12" max="256" value="128">
+      <p class="k">Background</p>
+      <div class="swatches" role="radiogroup" aria-label="Background">
+        <button type="button" role="radio" aria-checked="true" data-bg="paper" style="--c:#F7F4EC">Paper</button>
+        <button type="button" role="radio" aria-checked="false" data-bg="white" style="--c:#FFFFFF">White</button>
+        <button type="button" role="radio" aria-checked="false" data-bg="ink" style="--c:#16211B">Ink</button>
+        <button type="button" role="radio" aria-checked="false" data-bg="green" style="--c:#1F4D3A">Green</button>
+        <button type="button" role="radio" aria-checked="false" data-bg="gh" style="--c:#0D1117">Dark mode</button>
+        <button type="button" role="radio" aria-checked="false" data-bg="kraft" style="--c:#B98A5A">Kraft</button>
+      </div>
+      <p class="play-file">File in use: <code id="play-file">larchyard-mark-color.svg</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="lockups">
+  <header class="sec-head"><p class="num">06</p><h2>Lockups</h2><p>Four arrangements, each in the kit in light, dark and one color versions. The mark and name never get rearranged beyond these.</p></header>
+  <div class="locks">
+    <figure class="lock lock-wide"><div class="lock-art light"><img src="logo/larchyard-horizontal-color.svg" alt="Horizontal lockup in color"></div><div class="lock-art dark"><img src="logo/larchyard-horizontal-reversed.svg" alt="Horizontal lockup reversed on green"></div><figcaption><b>Horizontal</b>The default. Headers, README, docs. Smallest: 96 px wide.</figcaption></figure>
+    <figure class="lock"><div class="lock-art light"><img src="logo/larchyard-stacked-color.svg" alt="Stacked lockup in color"></div><figcaption><b>Stacked</b>Square spaces: stickers, slides, the login screen. Smallest: 64 px wide.</figcaption></figure>
+    <figure class="lock"><div class="lock-art light"><img class="sm" src="logo/larchyard-mark-color.svg" alt="The mark on its own"></div><figcaption><b>Mark</b>Favicon, app icon, avatar. Use it alone once people know the name.</figcaption></figure>
+    <figure class="lock"><div class="lock-art light"><img src="logo/larchyard-wordmark-ink.svg" alt="The wordmark on its own"></div><figcaption><b>Wordmark</b>Only where the mark is already on screen, like a sidebar under the icon.</figcaption></figure>
+    <figure class="lock"><div class="lock-art red"><img src="logo/larchyard-horizontal-mono-white.svg" alt="One color white lockup on a red background"></div><div class="lock-art light"><img src="logo/larchyard-horizontal-mono-black.svg" alt="One color black lockup"></div><figcaption><b>One color</b>The planks are cut out of the square, so whatever's behind shows through.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="color">
+  <header class="sec-head"><p class="num">07</p><h2>Color</h2><p>Four colors. The contrast numbers below are worked out live from the hex values, using the WCAG 2.2 formula.</p></header>
+  <div class="swatch-row" id="swatch-row"></div>
+  <div class="table-wrap">
+    <table class="contrast" id="contrast">
+      <caption>Text and icon contrast for every pairing the kit uses</caption>
+      <thead><tr><th scope="col">Pairing</th><th scope="col">Sample</th><th scope="col">Ratio</th><th scope="col">Text 4.5:1</th><th scope="col">Icons 3:1</th><th scope="col">Rule</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="type">
+  <header class="sec-head"><p class="num">08</p><h2>The wordmark</h2><p>It starts from Space Grotesk Bold, an open font. Out of the box the letters sit too far apart at logo size, so I respaced it by hand and turned it into outlines.</p></header>
+  <div class="type">
+    <figure class="type-compare">
+      <div class="type-row"><span class="k">Font's own spacing</span><img class="type-default" src="img/wordmark-default-spacing.svg" alt="larchyard in Space Grotesk Bold with the font's default spacing"></div>
+      <div class="type-row"><span class="k">Respaced and outlined</span><img src="logo/larchyard-wordmark-ink.svg" alt="The respaced larchyard wordmark"></div>
+      <div class="type-row type-over"><span class="k">Both, on top of each other</span><span class="type-stack"><img class="ghost" src="img/wordmark-default-spacing.svg" alt=""><img class="over" src="logo/larchyard-wordmark-ink.svg" alt=""></span></div>
+    </figure>
+    <div class="type-notes">
+      <p>Every letter loses 12 font units of space, then these pairs get a bit more:</p>
+      <ul class="kern" id="kern"></ul>
+      <p>The "ry" and "ya" pairs move the most, because the y's arms leave holes on both sides. Lowercase keeps it friendly, which suits a tool for small shops more than capitals would.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="use">
+  <header class="sec-head"><p class="num">09</p><h2>In use</h2><p>Mockups of where the logo actually shows up. All drawn here in HTML and CSS.</p></header>
+  <div class="use">
+    <figure class="mock mock-tabs">
+      <div class="browser">
+      <div class="tabbar light"><div class="tab on"><img src="logo/larchyard-mark-16px.svg" width="16" height="16" alt=""><span>Larchyard · Stock</span></div><div class="tab"><span class="dot"></span><span>Inbox</span></div><div class="tab"><span class="dot"></span><span>Supplier price list</span></div></div>
+      <div class="addr"><span class="addr-dots"><i></i><i></i><i></i></span><span class="addr-url">larchyard.example/stock</span></div>
+      <div class="page-skel"><span style="width:38%"></span><span style="width:72%"></span><span style="width:64%"></span><span style="width:52%"></span></div>
+      </div>
+      <div class="browser dark-b">
+      <div class="tabbar dark"><div class="tab on"><img src="logo/larchyard-mark-16px.svg" width="16" height="16" alt=""><span>Larchyard · Orders</span></div><div class="tab"><span class="dot"></span><span>Docs</span></div><div class="tab"><span class="dot"></span><span>Calendar</span></div></div>
+      <div class="addr dark"><span class="addr-dots"><i></i><i></i><i></i></span><span class="addr-url">larchyard.example/orders</span></div>
+      </div>
+      <figcaption><b>Browser tabs</b>The 16 px drawing at real size, next to plain grey tabs.</figcaption>
+    </figure>
+    <figure class="mock mock-readme">
+      <div class="repo light">
+        <div class="repo-bar"><span>README.md</span></div>
+        <div class="repo-body"><img src="logo/larchyard-horizontal-color.svg" alt="Larchyard README header in light mode" class="repo-logo"><p>Stock, orders and invoices for small workshops.</p><div class="badges"><span>license MIT</span><span>build passing</span><span>v0.9</span></div></div>
+      </div>
+      <div class="repo dark">
+        <div class="repo-bar"><span>README.md</span></div>
+        <div class="repo-body"><img src="logo/larchyard-horizontal-reversed.svg" alt="Larchyard README header in dark mode" class="repo-logo"><p>Stock, orders and invoices for small workshops.</p><div class="badges"><span>license MIT</span><span>build passing</span><span>v0.9</span></div></div>
+      </div>
+      <figcaption><b>Repo README</b>A <code>&lt;picture&gt;</code> tag swaps the color and reversed files for light and dark mode. The snippet is in the kit.</figcaption>
+    </figure>
+    <figure class="mock mock-app">
+      <div class="app">
+        <aside class="app-side">
+          <div class="app-brand"><img src="logo/larchyard-mark-reversed.svg" width="28" height="28" alt=""><img src="logo/larchyard-wordmark-white.svg" class="app-word" alt="Larchyard"></div>
+          <ul><li class="on">Stock</li><li>Orders</li><li>Invoices</li><li>Suppliers</li><li>Reports</li></ul>
+        </aside>
+        <div class="app-main">
+          <div class="app-head"><h4>Stock</h4><span class="pill">3 low</span></div>
+          <table class="app-table">
+            <thead><tr><th>Item</th><th>On hand</th><th>Reorder at</th></tr></thead>
+            <tbody>
+              <tr><td>White oak, 4/4</td><td>38 bf</td><td>40 bf</td></tr>
+              <tr><td>Brass wood screws #8</td><td>1,200</td><td>500</td></tr>
+              <tr><td>Hardwax oil, 1 L</td><td>2</td><td>4</td></tr>
+              <tr><td>Walnut, 8/4</td><td>61 bf</td><td>25 bf</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption><b>App sidebar</b>Reversed mark and white wordmark on Ink. Sample stock is made up.</figcaption>
+    </figure>
+    <figure class="mock mock-phone">
+      <div class="phone">
+        <div class="phone-grid">
+          <div class="ic"><span class="ph ph1"></span><i>Notes</i></div>
+          <div class="ic"><span class="ph ph2"></span><i>Mail</i></div>
+          <div class="ic"><img src="png/larchyard-app-icon-180.png" width="60" height="60" alt="Larchyard app icon"><i>Larchyard</i></div>
+          <div class="ic"><span class="ph ph3"></span><i>Camera</i></div>
+          <div class="ic"><span class="ph ph4"></span><i>Maps</i></div>
+          <div class="ic"><span class="ph ph5"></span><i>Files</i></div>
+          <div class="ic"><span class="ph ph6"></span><i>Clock</i></div>
+          <div class="ic"><span class="ph ph2"></span><i>Photos</i></div>
+        </div>
+      </div>
+      <figcaption><b>Home screen</b>The full-bleed app icon at 180 px. The phone rounds the corners itself.</figcaption>
+    </figure>
+    <figure class="mock mock-sticker">
+      <div class="sticker-wrap"><div class="sticker"><img src="logo/larchyard-stacked-color.svg" alt="Stacked logo as a die-cut sticker"></div></div>
+      <figcaption><b>Sticker</b>Stacked lockup, cut with a cream border.</figcaption>
+    </figure>
+    <figure class="mock mock-social">
+      <img src="png/larchyard-social-preview.png" width="1280" height="640" alt="Social preview image: the horizontal logo on cream with the line Stock, orders and invoices for small workshops. Open source.">
+      <figcaption><b>Social preview</b>1280 × 640, the size GitHub uses for repo link previews.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="donts">
+  <header class="sec-head"><p class="num">10</p><h2>Please don't</h2><p>The six things people do to logos most often.</p></header>
+  <div class="donts">
+    <figure><img src="img/dont-stretch.svg" width="76" height="76" alt="The mark stretched wide"><figcaption>Stretch or squash it</figcaption></figure>
+    <figure><img src="img/dont-recolor.svg" width="76" height="76" alt="The mark in purple and cyan"><figcaption>Swap in other colors</figcaption></figure>
+    <figure><img src="img/dont-shadow.svg" width="76" height="76" alt="The mark with a drop shadow"><figcaption>Add shadows or glows</figcaption></figure>
+    <figure><img src="img/dont-rotate.svg" width="76" height="76" alt="The mark tilted"><figcaption>Tilt it</figcaption></figure>
+    <figure><img src="img/dont-flip.svg" width="76" height="76" alt="The mark with the planks in the wrong order"><figcaption>Reorder the planks</figcaption></figure>
+    <figure><img src="img/dont-busy.svg" width="76" height="76" alt="Bare planks on a busy pattern"><figcaption>Drop the square on busy backgrounds</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="files">
+  <header class="sec-head"><p class="num">11</p><h2>The files</h2><p>Everything in the kit, built from one Python script so the numbers can't drift apart. Every logo SVG is plain, readable markup and under 5 KB.</p></header>
+  <div class="files">
+    <div class="table-wrap">
+      <table class="filetable" id="filetable">
+        <thead><tr><th scope="col">File</th><th scope="col">For</th><th scope="col">Size</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <aside class="checks">
+      <h3>Checks</h3>
+      <p>The build runs <code>tools/check.py</code> on every file before it's zipped.</p>
+      <pre id="checks-out">Loading…</pre>
+      <a class="btn btn-solid" href="downloads/larchyard-logo-kit.zip" download>Download the logo kit <span class="btn-meta" data-size="downloads/larchyard-logo-kit.zip"></span></a>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <img src="logo/larchyard-mark-open.svg" width="34" height="32" alt="">
+  <p>Larchyard, its old logo, its users and the stock list are all made up. This is a concept demo to show logo and identity work, not a client project.</p>
+  <p class="foot-small">Fonts: Space Grotesk, Geist, Geist Mono and Instrument Serif, all under the SIL Open Font License. Code under MIT. <a href="https://alexmercerprojects.com/">alexmercerprojects.com</a></p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/checks.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

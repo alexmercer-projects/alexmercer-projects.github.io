@@ -1,0 +1,22 @@
+PASS 19 SVGs parse as XML
+PASS Every SVG has a viewBox
+PASS No text, images, scripts or links inside the SVGs
+PASS Only the four brand colors plus black and white
+PASS Every logo SVG is under 5 KB (the social preview is a picture, so it is left out)
+PASS Master planks and trunk are centered on the square
+PASS All gaps between planks are 3 units
+PASS Each plank grows by 5 units a side
+PASS Planks stay at least one plank height from the edge
+PASS 16 px drawing: every plank edge on a whole pixel
+PASS 16 px PNG: no blurred pixels inside the square
+PASS 9 mark PNGs are the size in their name, with clear corners
+PASS Social preview is 1280 × 640
+PASS favicon.ico holds 16, 32 and 48 px
+PASS favicon.ico's 16 px layer is the hand-drawn version
+PASS Ink on Sawdust: 14.07:1 (needs 4.5)
+PASS Sawdust on Larch green: 8.18:1 (needs 4.5)
+PASS Ink on white: 16.57:1 (needs 4.5)
+PASS Resin on Larch green (icon): 4.13:1 (needs 3.0)
+PASS Larch green on white (icon): 9.63:1 (needs 3.0)
+PASS Zip opens cleanly and holds all 35 kit files plus README and LICENSE
+21/21 checks passed

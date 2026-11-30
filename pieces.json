@@ -122,6 +122,66 @@
     "labelNote": "The practice, clinician, credentials, town and contact details are made up. The portal link and booking times are for show, and the site does not collect health information. Not client work."
   },
   {
+    "id": "larchyard-logo-redesign",
+    "title": "Larchyard: a logo redesign in SVG",
+    "short": "Logo redesign (SVG)",
+    "category": "Branding",
+    "year": 2026,
+    "folder": "larchyard-logo-redesign",
+    "summary": "A logo redesign for a small open source app. The old gradient badge is replaced by a mark that reads at 16 px, with lockups, one-color versions, a hand-tuned favicon, colors with contrast checks and a 35 file SVG, PNG and ICO kit built from one script.",
+    "cover": "larchyard-logo-redesign/cover.webp",
+    "coverAlt": "The page, with the headline A logo that still works at 16 pixels next to a slider comparing the old gradient tree badge with the new green plank-stack mark and larchyard wordmark",
+    "demo": "larchyard-logo-redesign/demo/index.html",
+    "demoLabel": "Open the brand guide",
+    "downloads": [
+      {
+        "file": "larchyard-logo-redesign/samples/larchyard-logo-kit.zip",
+        "label": "Download the logo kit (zip)"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "larchyard-logo-redesign/screenshots/detail-problem.webp",
+        "alt": "The old logo, a gradient circle with a clip-art pine and a box, shown at 16 pixels as a blur, next to five numbered problems"
+      },
+      {
+        "src": "larchyard-logo-redesign/screenshots/detail-construction.webp",
+        "alt": "The new mark on its 48 unit grid with plank widths, gaps, the corner radius and the clear space marked"
+      },
+      {
+        "src": "larchyard-logo-redesign/screenshots/detail-16px.webp",
+        "alt": "The master mark scaled to 16 pixels with blurry edges beside the hand-drawn 16 pixel version with sharp edges, both blown up"
+      },
+      {
+        "src": "larchyard-logo-redesign/screenshots/detail-lockups.webp",
+        "alt": "Horizontal lockup on white and on green, then the stacked lockup, the mark, the wordmark and one-color versions on red and white"
+      },
+      {
+        "src": "larchyard-logo-redesign/screenshots/detail-color.webp",
+        "alt": "Contrast table for seven color pairings with ratios and pass or fail for text and icons"
+      },
+      {
+        "src": "larchyard-logo-redesign/screenshots/detail-use.webp",
+        "alt": "Mockups: browser tabs with the favicon, a README header in light and dark mode, an app sidebar, a phone home screen, a sticker and a social preview"
+      },
+      {
+        "src": "larchyard-logo-redesign/screenshots/detail-files.webp",
+        "alt": "The kit's file list with sizes next to the output of the 21 checks"
+      },
+      {
+        "src": "larchyard-logo-redesign/screenshots/mobile.webp",
+        "alt": "The top of the page on a phone"
+      }
+    ],
+    "extraLinks": [
+      {
+        "label": "Source on GitHub",
+        "href": "https://github.com/alexmercer-projects/larchyard-logo-redesign"
+      }
+    ],
+    "labelNote": "Larchyard, its old logo and its users are made up, and this was not done for a client. The logo files, exports and checks are real."
+  },
+  {
     "id": "alderbend-wordpress-theme",
     "title": "Alderbend Landscape Co.: a from-scratch WordPress block theme",
     "short": "WordPress block theme",
