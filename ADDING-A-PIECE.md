@@ -1,6 +1,6 @@
 # Adding a piece
 
-Every piece on the site comes from one entry in `pieces.json` plus one folder in `pieces/`. The homepage grid, the work filters, the project page, the sitemap and the previous/next links are all generated from those two things. You never edit HTML by hand.
+Every piece on the site comes from one entry in `pieces.json` plus one folder in `pieces/`. The homepage grid, the filter chips and their counts, the project page, the sitemap and the previous/next links are all generated from those two things. You never edit HTML by hand.
 
 ## The short version
 
@@ -35,17 +35,17 @@ All file paths are relative to `pieces/`, so they start with the folder name.
 |---|---|---|
 | `id` | The page address: `/work/<id>/`. Lowercase letters, numbers and dashes only. Must be unique. | `"maple-street-menu"` |
 | `title` | The full title on the project page. | `"Maple Street Diner: a one-page menu site"` |
-| `short` | The short description under the project name on the homepage. | `"Diner menu site"` |
-| `category` | Keep the specific category on the project. Map new categories in `site.json` to Websites, Small apps, Automations or Other. | `"Website"` |
+| `short` | The short title on the homepage card. | `"Diner menu site"` |
+| `category` | Drives the filter chips. Use one of the existing ones (Website, WordPress, Writing, Technical writing, Ads, Spreadsheet, SEO, VA, Automation) or a new one. | `"Website"` |
 | `folder` | The folder name inside `pieces/`. | `"maple-street-menu"` |
-| `summary` | A few short sentences about what Alex made. Use first person where it reads naturally. Shown on the project page and used as the page description. | |
+| `summary` | Two or three plain sentences that describe the work. Do not write it in first person, and do not start with "I". Shown on the project page and used as the page description. | |
 | `cover` | The card image. | `"maple-street-menu/cover.webp"` |
 
 ### Usually filled in
 
 | Field | What it is |
 |---|---|
-| `year` | Optional project year. |
+| `year` | Shown on the card and project page. |
 | `coverAlt` | Describe what the image shows, as you would to someone who cannot see it. |
 | `demo` | The page to open, usually `"<folder>/demo/index.html"`. The whole `demo/` folder is copied with it. |
 | `demoLabel` | Button text for the demo. Defaults to "Open the demo". |
@@ -64,7 +64,7 @@ All file paths are relative to `pieces/`, so they start with the folder name.
 | `galleryStyle` | `"ads"` for tall ad images, `"pages"` for document pages. Leave it out for screenshots. |
 | `label` | Use `"Spec sample"` only for unpublished writing. Leave it off everything else. The work page already explains that some pieces are client work and some were built to show what Alex can do. |
 | `labelNote` | Replaces the standard honesty note under the buttons, when the standard one does not fit the piece. |
-| `featured` | Optional, and currently unused. Set `true` on at most one piece to show it large above the grid as a featured project. If no piece is featured, the homepage has no featured block and every piece appears in the grid, including in All. Needs `coverWide`, `featuredTitle` and `featuredLine`. |
+| `featured` | Optional, and currently unused. Set `true` on at most one piece to show it large above the grid as "Fig. 1". If no piece is featured, the homepage has no featured block and every piece appears in the grid, including in All. Needs `coverWide`, `featuredTitle` and `featuredLine`. |
 | `coverWide` | A 1600 x 1000 image for the featured slot, only needed if that piece is featured. |
 | `coverPhone` | Optional, featured piece only: a 780 x 940 phone screenshot shown in the featured slot on small screens. |
 | `featuredTitle`, `featuredLine` | The two lines of the featured caption, only needed if that piece is featured. |

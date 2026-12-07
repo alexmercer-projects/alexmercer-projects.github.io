@@ -15,6 +15,7 @@ const pieces = JSON.parse(fs.readFileSync(path.join(ROOT, 'pieces.json'), 'utf8'
 // ---------- helpers ----------
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.mailSubject)}`;
+const pad = (n) => String(n).padStart(2, '0');
 const groupOf = (cat) => (site.filterGroups && site.filterGroups[cat]) || cat;
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const copyDir = (from, to) => fs.cpSync(from, to, { recursive: true });
@@ -26,8 +27,11 @@ const sizeOf = (f) => {
 const fail = (msg) => { console.error('\n  Build stopped: ' + msg + '\n'); process.exit(1); };
 
 const icon = {
+  arrow: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12L12 2M5 2h7v7"/></svg>',
+  down: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v11M2 7l5 5 5-5"/></svg>',
   dl: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v8M3 5.5L7 9.5l4-4M1.5 12.5h11"/></svg>',
   copy: '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.5" y="4.5" width="9" height="9"/><path d="M10.5 4.5V1.5h-9v9h3"/></svg>',
+  mail: '<svg aria-hidden="true" width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1.5" width="14" height="11"/><path d="M1 2l7 6 7-6"/></svg>',
 };
 
 // ---------- validate ----------
@@ -81,22 +85,32 @@ function head({ title, description, root, canonical, image, noindex, baseScript 
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${img}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbf8f2">
+<meta name="theme-color" content="#e7e7e2">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
 <link rel="preload" href="${root}assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
 <script src="${root}assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" id="top">
   <div class="wrap">
-    <a class="brand" href="${root ? root + 'index.html' : '#top'}">${esc(site.name)}</a>
+    <a class="brand" href="${root ? root + 'index.html' : '#top'}" aria-label="${esc(site.name)}, back to the top of the homepage"><b>${esc(site.name)}</b></a>
     <nav class="site-nav" aria-label="Main">
       <a class="navlink" href="${root}index.html#work">Work</a>
-      <a class="btn btn--accent" href="${mailto}">Email Alex</a>
+      <a class="navlink" href="${root}index.html#services">Services</a>
+      <a class="btn btn--accent nav-mail" href="${mailto}">Email Alex <span class="nav-mail__icon">${icon.arrow}</span></a>
+      <details class="menu">
+        <summary class="menu__btn"><span class="menu__open">Menu</span><span class="menu__close">Close</span></summary>
+        <div class="menu__panel">
+          <a href="${root}index.html#work">Work</a>
+          <a href="${root}index.html#services">Services</a>
+          <a href="${mailto}">Email Alex</a>
+        </div>
+      </details>
     </nav>
   </div>
 </header>
@@ -104,111 +118,198 @@ function head({ title, description, root, canonical, image, noindex, baseScript 
 }
 
 function contact(heading, line) {
-  return `<section class="contact" aria-labelledby="contact-title">
-  <div class="wrap contact__inner">
+  const [user, domain] = site.email.split('@');
+  return `<section class="contact on-accent" aria-labelledby="contact-title">
+  <div class="wrap">
     <div>
-      <h2 id="contact-title">${heading}</h2>
-      <p>${line}</p>
+      <h2 id="contact-title" class="label" style="margin-bottom:14px">${heading}</h2>
+      <a class="contact__mail" href="${mailto}">${esc(user)}<wbr>@${esc(domain)}</a>
     </div>
-    <div>
-      <a href="${mailto}" class="contact__mail">${esc(site.email)}</a>
+    <div class="contact__side">
+      <p class="contact__text">${line}</p>
       <div class="contact__actions">
-        <a class="btn btn--accent" href="${mailto}">Email Alex</a>
-        <button class="btn js-only" type="button" data-copy="${esc(site.email)}" data-status="copy-status">${icon.copy} <span class="copy-label">Copy email</span></button>
+        <a class="btn btn--ink" href="${mailto}">${icon.mail} Email Alex</a>
+        <button class="btn btn--line js-only" type="button" data-copy="${esc(site.email)}" data-status="copy-status">${icon.copy} <span class="copy-label">Copy email</span></button>
       </div>
-      <p id="copy-status" role="status"></p>
+      <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
     </div>
   </div>
 </section>`;
 }
 
-const footer = () => `<footer class="site-footer">
-  <div class="wrap"><span>${esc(site.name)}</span><a href="#top">Back to top</a></div>
+const footer = (root) => `<footer class="site-footer">
+  <div class="wrap">
+    <span>${esc(site.name)} &#183; US-based &#183; <a href="${mailto}">${esc(site.email)}</a></span>
+  </div>
 </footer>
 </body>
 </html>
 `;
 
 // ---------- homepage ----------
-function card(p, index) {
-  const name = p.title.split(': ')[0];
-  return `<li data-group="${esc(groupOf(p.category))}"${p === featured ? ' data-featured' : ''}>
-    <a class="card" href="work/${p.id}/index.html">
-      <span class="card__image"><img src="work/${p.id}/img/cover.webp" alt="${esc(p.coverAlt || p.title)}" width="1200" height="900" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>
-      <span class="card__title">${esc(name)}</span>
-      <span class="card__detail">${esc(p.short)}${p.label ? ' · ' + esc(p.label) : ''}</span>
-    </a>
-  </li>`;
+function card(p, n) {
+  // Same order on every card: live demo, PDF, read online, other downloads.
+  // Cards without a live demo lead with their main link instead.
+  const kinds = (p.downloads || []).map((d) => path.extname(dlName(d)).slice(1).toLowerCase());
+  const others = [...new Set(kinds.filter((e) => e !== 'pdf'))].map((e) => '.' + e);
+  const pdf = kinds.includes('pdf') ? ['PDF'] : [];
+  const read = p.reading ? ['Read online'] : [];
+  let exts;
+  if (p.demo) exts = [/case-study/.test(p.demo) ? 'Before / after' : 'Live demo', ...pdf, ...read, ...others];
+  else {
+    exts = [...pdf, ...read, ...others];
+    const main = others.includes('.xlsx') && /spreadsheet/i.test(p.category) ? '.xlsx' : p.reading ? 'Read online' : null;
+    if (main) exts = [main, ...exts.filter((e) => e !== main)];
+  }
+  const cover = `work/${p.id}/img/cover.webp`;
+  return `<li data-group="${esc(groupOf(p.category))}"${featured && p === featured ? ' data-featured' : ''}>
+  <a class="card" href="work/${p.id}/index.html">
+    <span class="card__meta label"><span>N&#186; ${pad(n)} &#183; ${esc(p.category)}</span>${p.label ? `<span class="lab">${esc(p.label)}</span>` : ''}</span>
+    <img src="${cover}" alt="${esc(p.coverAlt || p.title)}" width="1200" height="900" loading="lazy" decoding="async">
+    <span class="card__body"><span class="card__title">${esc(p.title)}</span><span class="card__sum">${esc(p.summary)}</span></span>
+    <span class="card__foot">${exts.map((e) => `<span>${esc(e)}</span>`).join('')}</span>
+  </a>
+</li>`;
 }
 
-function spotlight(p) {
-  const page = `work/${p.id}/`;
-  const downloads = p.downloads || [];
-  const file = downloads.find(d => /\.xlsx$/i.test(dlName(d))) || downloads[0];
-  return `<figure class="wrap spotlight">
-    <a href="${page}index.html">
-      <picture>${p.coverPhone ? `<source media="(max-width: 699px)" srcset="${page}img/cover-phone.webp">` : ''}
-      <img src="${page}img/${p.coverWide ? 'cover-wide' : 'cover'}.webp" alt="${esc(p.coverAlt || p.title)}"></picture>
-      ${esc(p.featuredTitle || p.title)}
-    </a>
-    <figcaption>
-      <p>${esc(p.featuredLine || p.summary)}</p>
-      ${p.demo ? `<a class="btn" href="${page}${esc(assetUrl(p, p.demo))}">${esc(p.demoLabel || 'Open the demo')}</a>` : ''}
-      ${file ? `<a class="btn" href="${page}files/${esc(path.basename(dlName(file)))}" download>${esc(downloadLabel(file, downloads))}</a>` : ''}
-    </figcaption>
-  </figure>`;
-}
-
-// Old bookmarks still open the group that contains those projects.
-const filterAliases = {
-  Automations: ['automation'],
-  Other: ['spreadsheets', 'ads', 'writing', '3d-modeling'],
-};
+// Services table rows: [service, typical job, unused, fixed price or '' for "Quoted per job", extra class].
+// Only two fixed prices are allowed on the site. Everything else is quoted per job.
+// How we start a job is in the README. Do not put those terms on the public pages.
+const SERVICES = [
+  ['Websites', 'A one-pager or a small multi-page site for a trade, shop, practice or group, plus WordPress and Shopify fixes. It works on phones and has tap-to-call or a contact link. A simple site usually takes a few days.', '', ''],
+  ['Small apps and fixes', 'Bug fixes, small web apps, and getting a half-finished site or app actually working. Scripts too, when a little code will save you the manual work.', '', ''],
+  ['Automations', 'Moving orders or data between tools, quote or intake forms that file themselves, inbox and calendar setup, voice notes turned into tasks.', '', ''],
+  ['Spreadsheets', 'A budget, payment log or job tracker in Excel or Google Sheets.', '', ''],
+  ['Writing', 'Articles, listings, video scripts, posting plans, and other copy.', '', ''],
+  ['WordPress formatting', 'I get a batch of drafts live, with headings, images and SEO fields, once the copy and images are ready.', '', 'From $20 / article'],
+  ['Facebook &amp; Instagram ads', 'Six feed ads with headlines and captions, plus a 15-second Reel script.', '', 'From $175 / ad set'],
+  ['Something else?', "If it's done on a computer, I can probably help. Data cleanup, file conversions, research, fixing a broken page. Send it over and I'll tell you straight if it's a fit.", '', '', 'service--else'],
+]
 
 function homepage() {
-  const groups = new Set(pieces.map(p => groupOf(p.category)));
-  const order = [...new Set([...(site.filterOrder || []), ...groups])].filter(g => groups.has(g));
-  const filters = ['all', ...order].map(g => {
-    const all = g === 'all';
-    return `<button class="chip" type="button" data-filter="${esc(g)}" data-slug="${all ? 'work' : slugify(g)}" data-aliases="${(filterAliases[g] || []).join(' ')}" aria-controls="work-grid" aria-pressed="${all}">${all ? 'All' : esc(g)}</button>`;
-  }).join('\n      ');
-  const anchors = order.flatMap(g => [slugify(g), ...(filterAliases[g] || [])]);
-  const intro = "I'm Alex. I can help you get a shop online, finish a half-built app or stop copying orders by hand.";
+  // Old links (the strip under the hero, bookmarks) still open the group that now holds those projects.
+  const OLD_SLUG_ALIASES = { Other: ['spreadsheets', 'ads', 'writing', 'branding', '3d-modeling'], Automations: ['automation'] };
+  const counts = {};
+  pieces.forEach((p) => { const g = groupOf(p.category); counts[g] = (counts[g] || 0) + 1; });
+  const order = [...(site.filterOrder || []), ...Object.keys(counts).filter((g) => !(site.filterOrder || []).includes(g))]
+    .filter((g) => counts[g]);
+  const fn = featured ? pieces.indexOf(featured) + 1 : 0;
+  const chips = [`<button class="chip" type="button" data-filter="all" aria-pressed="true">All <span>${pieces.length}</span></button>`,
+    ...order.map((g) => `<button class="chip" type="button" data-filter="${esc(g)}" data-slug="${slugify(g)}" data-aliases="${(OLD_SLUG_ALIASES[g] || []).join(' ')}" aria-pressed="false">${esc(g)} <span>${counts[g]}</span></button>`)].join('\n      ');
+  const fImg = featured ? (featured.coverWide ? `work/${featured.id}/img/cover-wide.webp` : `work/${featured.id}/img/cover.webp`) : '';
+  const fPhone = featured && featured.coverPhone ? `work/${featured.id}/img/cover-phone.webp` : '';
+  const FILTER_SLUGS = [...new Set([
+    ...order.map((g) => slugify(g)),
+    ...order.flatMap((g) => OLD_SLUG_ALIASES[g] || []),
+  ])];
+  // Each tile opens the matching filtered work. "Something else" has no work of its own, so it opens that Services row.
+  const STRIP = [['Websites', 'websites'], ['Spreadsheets', 'spreadsheets'], ['Ads', 'ads'], ['Writing', 'writing'], ['Automations', 'automation'], ['Something else', 'something-else']];
+  const fDl = featured ? ((featured.downloads || []).find((d) => /\.xlsx$/i.test(dlName(d))) || (featured.downloads || [])[0]) : null;
 
   return head({
-    title: `${site.name} | Websites, small apps and automations`,
-    description: "I'm Alex. I build websites, small apps and automations. Have a look at my work or email me about your project.",
+    title: `${site.name} · websites, small apps, and automations`,
+    description: "I'm Alex, a US-based freelancer. I build websites, small apps, and automations, and I also write, make spreadsheets, and run ads. Email me the job. I can usually start the same day.",
     root: '', canonical: '/', image: '/assets/og.png',
   }) + `
 <main id="main">
-  <section class="wrap hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">I build websites,<br>small apps and <em>automations.</em></h1>
-    <p class="hero__intro">${intro}</p>
-  </section>
-  ${featured ? spotlight(featured) : ''}
-  <section class="wrap work" id="work" aria-labelledby="work-title">
-    ${anchors.map(s => `<span class="anchor" id="${s}" aria-hidden="true"></span>`).join('')}
-    <div class="work__head">
-      <div>
-        <h2 id="work-title">My work</h2>
-        <p class="work__note">Some of these are client projects. Others I made as examples.</p>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero__grid${featured ? '' : ' hero__grid--plain'}">
+      <div class="hero__copy">
+        <p class="eyebrow label"><i aria-hidden="true"></i>Freelancer &#183; US-based &#183; Available now</p>
+        <h1 id="hero-title">I build websites, small apps and automations.</h1>
+        <p class="hero__intro">I'm Alex. I can help you get a shop online, finish a half-built app or stop copying orders by hand.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filter projects">${filters}</div>
+
+      ${featured ? `<figure class="featured">
+        <a class="featured__img" href="work/${featured.id}/index.html" tabindex="-1" aria-hidden="true">
+          <picture>
+            ${fPhone ? `<source media="(max-width: 699px)" srcset="${fPhone}" width="780" height="940">` : ''}
+            <img src="${fImg}" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
+          </picture>
+        </a>
+        <figcaption class="featured__cap">
+          <div>
+            <p class="featured__l1 label"><span class="fig">Fig. 1</span>N&#186; ${pad(fn)} &#183; ${esc(featured.category)}${featured.label ? ` &#183; ${esc(featured.label)}` : ''}</p>
+            <p class="featured__l2"><a href="work/${featured.id}/index.html">${esc(featured.featuredTitle || featured.title)}.</a> ${esc(featured.featuredLine || featured.summary)}</p>
+          </div>
+          <div class="featured__actions">
+            ${featured.demo ? `<a class="btn btn--accent" href="work/${featured.id}/${esc(assetUrl(featured, featured.demo))}">${esc(featured.demoLabel || 'Open the demo')} ${icon.arrow}</a>` : ''}
+            ${fDl ? `<a class="btn btn--panel" href="work/${featured.id}/files/${esc(path.basename(dlName(fDl)))}" download>${icon.dl} ${path.extname(dlName(fDl)) === '.xlsx' ? 'Download .xlsx' : 'Download'}</a>` : ''}
+            <a class="btn" href="work/${featured.id}/index.html">Details</a>
+          </div>
+        </figcaption>
+      </figure>` : ''}
+
+      <div class="hero__steps">
+        <h2 class="label steps-head">How it works</h2>
+        <ol class="steps">
+          <li><span class="num" aria-hidden="true">01</span><span class="txt">Email me the job.<small>Say what you need and attach any files you have.</small></span></li>
+          <li><span class="num" aria-hidden="true">02</span><span class="txt">We'll talk it through.<small>I'll write back with how I'd approach it, and any questions I have.</small></span></li>
+          <li><span class="num" aria-hidden="true">03</span><span class="txt">Then I finish the rest.<small>Small jobs often wrap up in a day or two. Bigger ones get a quote up front.</small></span></li>
+        </ol>
+      </div>
+    </div>
+    <nav class="strip" aria-label="See the work by type">
+      <ul>
+        ${STRIP.map(([t, h]) => `<li><a href="#${h}"><span>${t}</span>${icon.down}</a></li>`).join('\n        ')}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<section class="section" id="work" aria-labelledby="work-title">
+  ${FILTER_SLUGS.map((s) => `<span class="anchor" id="${s}" aria-hidden="true"></span>`).join('')}
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="label" style="color:var(--muted);margin-bottom:8px">Work &#183; ${pieces.length} pieces</p>
+        <h2 id="work-title">Here's some of the work.</h2>
+        <p class="note">Some client work, and some projects I built to show what I can do.</p>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the work by category">
+      ${chips}
     </div>
     <ul class="grid" id="work-grid" data-initial="${site.initialGridCount || 9}">
-      ${pieces.map(card).join('\n      ')}
+${pieces.map((p, i) => card(p, i + 1)).join('\n')}
     </ul>
-    <p id="grid-status" class="visually-hidden" role="status"></p>
-    <div class="more" id="more" hidden>
-      <button class="btn" type="button" aria-controls="work-grid" aria-expanded="false" data-less="Show fewer projects">Show all ${pieces.length} projects</button>
+    <p id="grid-status" class="grid-status label" role="status" aria-live="polite"></p>
+    <div class="more" id="more">
+      <button class="btn" type="button" aria-controls="work-grid" aria-expanded="false" data-less="Show less &#8593;">Show all ${pieces.length} pieces ${icon.down}</button>
     </div>
-  </section>
-  <section class="wrap about" id="services" aria-labelledby="about">
-    <h2 id="about">Working with me</h2>
-    <p id="something-else">Tell me what you need and when you need it. I usually reply the same day. I'll give you a price before I start.</p>
-  </section>
+  </div>
+</section>
+
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="services-title">Services</h2>
+      <p class="label price-note">Anything without a price is quoted per job.</p>
+    </div>
+    <div class="services">
+      <div class="services-head label" aria-hidden="true"><span>Service</span><span>Typical job</span><span style="text-align:right">Price</span></div>
+      ${SERVICES.map(([name, job, _sample, price, extra]) => `<div class="service${extra ? ' ' + extra : ''}"${extra ? ' id="something-else"' : ''}><h3>${name}</h3><div class="service__job"><p>${job}</p></div><p class="price${price ? '' : ' quoted'}">${price || 'Quoted per job'}</p></div>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="wrap about__grid">
+    <h2 id="about-title">About</h2>
+    <div class="about__body">
+      <p class="about__lead">I'm Alex, a US-based freelancer. I build websites, small apps, and automations, and I take on writing, spreadsheets, and ads when that's what you need. I work by email, keep flexible hours including evenings and weekends, and I can usually start the same day. Happy to show you a quick example first if that helps.</p>
+      <dl class="expect">
+        <div><dt>Replies</dt><dd>I usually reply the same day.</dd></div>
+        <div><dt>Turnaround</dt><dd>Small jobs often take a day or two. I'll quote bigger ones before I start.</dd></div>
+        <div><dt>Your files</dt><dd>You own the finished files once it's paid for, and small revisions are included.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 </main>
-` + contact('Have a project in mind?', 'You can send me a link, a few notes or a file to look at.') + footer();
+` + contact('Got a job in mind?', "Email me what you need and any files you have. I'll write back and we can talk it through.") + footer('');
 }
 
 // ---------- project page ----------
@@ -224,17 +325,18 @@ function downloadLabel(d, all) {
 }
 
 function projectPage(p, i) {
+  const n = i + 1;
   const prev = pieces[(i - 1 + pieces.length) % pieces.length];
   const next = pieces[(i + 1) % pieces.length];
   const dls = p.downloads || [];
   const actions = [];
-  if (p.demo) actions.push(`<a class="btn btn--accent" href="${esc(assetUrl(p, p.demo))}">${esc(p.demoLabel || 'Open the demo')}</a>`);
-  (p.extraLinks || []).forEach((l) => actions.push(`<a class="btn btn--panel" href="${esc(assetUrl(p, l.href))}">${esc(l.label)}</a>`));
+  if (p.demo) actions.push(`<a class="btn btn--accent" href="${esc(assetUrl(p, p.demo))}">${esc(p.demoLabel || 'Open the demo')} ${icon.arrow}</a>`);
+  (p.extraLinks || []).forEach((l) => actions.push(`<a class="btn btn--panel" href="${esc(assetUrl(p, l.href))}">${esc(l.label)} ${icon.arrow}</a>`));
   dls.forEach((d) => {
     const f = dlName(d);
     actions.push(`<a class="btn btn--panel dl" href="files/${esc(path.basename(f))}" download><span>${icon.dl} ${esc(downloadLabel(d, dls))}</span><small>${sizeOf(path.join(PIECES_DIR, f))}</small></a>`);
   });
-  if (p.reading) actions.push(`<a class="btn" href="#read">Read it on this page</a>`);
+  if (p.reading) actions.push(`<a class="btn" href="#read">Read it on this page ${icon.down}</a>`);
 
   const coverSrc = p.coverWide ? 'img/cover-wide.webp' : 'img/cover.webp';
   const gallery = (p.gallery || []).length ? `
@@ -257,10 +359,10 @@ function projectPage(p, i) {
   const feats = features && features.length ? `
   <section class="p-section" aria-labelledby="f-title">
     <h2 id="f-title">What's in it</h2>
-    <ul class="features">${features.map((f) => `<li><span>${inlineMd(f)}</span></li>`).join('')}</ul>
+    <ol class="features">${features.map((f) => `<li><span>${inlineMd(f)}</span></li>`).join('')}</ol>
   </section>` : '';
 
-  const snippets = (p.snippets || []).map((s) => {
+  const snippets = (p.snippets || []).map((s, k) => {
     let text = fs.readFileSync(path.join(PIECES_DIR, s.file), 'utf8').replace(/\t/g, '  ');
     if (s.lines) text = text.split('\n').slice(s.lines[0] - 1, s.lines[1]).join('\n');
     return `<figure class="snippet" style="margin:0 0 20px"><figcaption class="reading__bar label"><span>${esc(path.basename(s.file))}</span><span>${esc(s.caption || '')}</span></figcaption><pre tabindex="0"><code>${esc(text.trimEnd())}</code></pre></figure>`;
@@ -289,10 +391,10 @@ ${markdown(fs.readFileSync(path.join(PIECES_DIR, p.reading), 'utf8'), { headingO
   }) + `
 <main id="main">
 <div class="wrap">
-  <nav class="crumbs label" aria-label="Breadcrumb"><a href="../../index.html#work">All the work</a><span aria-hidden="true">/</span><span>${esc(p.short)}</span></nav>
+  <nav class="crumbs label" aria-label="Breadcrumb"><a href="../../index.html#work">All the work</a><span aria-hidden="true">/</span><span>N&#186; ${pad(n)} &#183; ${esc(p.short)}</span></nav>
   <div class="p-head">
     <div>
-      <p class="p-meta"><span class="tag">${esc(p.category)}</span>${p.label ? `<span class="tag tag--label">${esc(p.label)}</span>` : ''}</p>
+      <p class="p-meta"><span class="tag">N&#186; ${pad(n)}</span><span class="tag">${esc(p.category)}</span>${p.label ? `<span class="tag tag--label">${esc(p.label)}</span>` : ''}</p>
       <h1>${esc(p.title)}</h1>
       <p class="p-summary">${esc(p.summary)}</p>
     </div>
@@ -303,18 +405,18 @@ ${markdown(fs.readFileSync(path.join(PIECES_DIR, p.reading), 'utf8'), { headingO
       ${p.label ? `<p class="honesty"><b>${esc(p.label)}</b>${esc(p.labelNote || (site.labelNotes || {})[p.label] || '')}</p>` : ''}
     </aside>
   </div>
-  <figure class="p-cover">
+  <figure class="p-cover" style="margin:0">
     <img src="${coverSrc}" alt="${esc(p.coverAlt || p.title)}" fetchpriority="high" decoding="async">
-    <figcaption class="figcap"><span>${esc(p.short)}</span>${p.label ? `<span>${esc(p.label)}</span>` : ''}</figcaption>
+    <figcaption class="figcap"><span>Fig. 1 &#183; ${esc(p.short)}</span>${p.label ? `<span>${esc(p.label)}</span>` : ''}</figcaption>
   </figure>
 ${gallery}${feats}${snip}${reading}
   <nav class="pager" aria-label="More work">
-    <a class="prev" href="../${prev.id}/index.html"><span class="label">Previous project</span><span class="t">${esc(prev.title)}</span></a>
-    <a class="next" href="../${next.id}/index.html"><span class="label">Next project</span><span class="t">${esc(next.title)}</span></a>
+    <a class="prev" href="../${prev.id}/index.html"><span class="label">&larr; Previous</span><span class="t">${esc(prev.title)}</span></a>
+    <a class="next" href="../${next.id}/index.html"><span class="label">Next &rarr;</span><span class="t">${esc(next.title)}</span></a>
   </nav>
 </div>
 </main>
-` + contact('Need something similar?', "Tell me what you'd like it to do.") + footer();
+` + contact('Want something like this?', "Email me the job and we can talk it through.") + footer('../../');
 }
 
 // ---------- write ----------
@@ -348,7 +450,7 @@ const base404 = SITE_URL
   ? `\n<base href="${SITE_URL}/">`
   : `\n<script>(function(){var l=location.pathname,i=l.indexOf('/work/'),a=l.indexOf('/assets/'),p=l.split('/'),b='/';if(i>=0)b=l.slice(0,i+1);else if(a>=0)b=l.slice(0,a+1);else if(/\\.github\\.io$/.test(location.hostname)&&p.length>2)b='/'+p[1]+'/';document.write('<base href="'+b+'">');})()</script>`;
 fs.writeFileSync(path.join(DIST, '404.html'), head({ title: `Page not found | ${site.name}`, description: 'Page not found.', root: '', canonical: '/404', image: '/assets/og.png', noindex: true, baseScript: base404 }) +
-  `<main id="main" class="wrap missing"><h1>That page isn't here.</h1><a href="index.html#work">Browse my work</a></main>` + footer());
+  `<main id="main"><div class="wrap" style="padding-block:72px 96px"><p class="label" style="color:var(--muted)">Error 404</p><h1 style="font-weight:800;font-size:clamp(40px,9vw,88px);letter-spacing:-.045em;line-height:.92;margin:12px 0 20px">That page isn't here.</h1><p style="font-size:19px;max-width:30em;margin-bottom:28px">The work and the email address are still where they were.</p><p style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn--ink" href="index.html#work">See the work</a><a class="btn btn--accent" href="${mailto}">Email Alex</a></p></div></main>` + footer(''));
 // GitHub Pages: .nojekyll serves every file as it is, without a Jekyll pass.
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 // A CNAME file keeps the custom domain attached when Actions publishes dist/.

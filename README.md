@@ -44,7 +44,7 @@ Notes:
 
 ## Honesty rules the site follows
 
-The work page says some of the pieces are client work and some are projects built to show what Alex can do. Individual pieces are not labelled as client jobs. Unpublished writing is labelled "Spec sample". No client names, logos, ratings, results or testimonials. The homepage invites people to email Alex for a quote. The only public contact is the email link. See `ADDING-A-PIECE.md` before adding anything.
+The work page says some of the pieces are client work and some are projects built to show what Alex can do. Individual pieces are not labelled as client jobs. Unpublished writing is labelled "Spec sample". No client names, logos, ratings, results or testimonials. Only two prices appear: "From $20 / article" and "From $175 / ad set". Everything else is quoted per job. The only public contact is the email link. See `ADDING-A-PIECE.md` before adding anything.
 
 ## Licenses
 
