@@ -1,0 +1,4 @@
+/shop-1 -> /shop 301
+/valentines-2025 -> /shop 301
+/copy-of-home -> / 301
+/blog/spring-is-here -> /weekly-stems 301

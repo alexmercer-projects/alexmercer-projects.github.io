@@ -1,0 +1,20 @@
+month,date,request,what_changed,minutes,checked_on_phone
+February,Feb 2,Valentine's preorders,"Added a Valentine's dozen product with a Feb 12 order cutoff, and a [today] bar line pointing to it",75,yes
+February,Feb 2,New hero photo,"Swapped the homepage photo for a red and pink bouquet, cropped for phone and desktop",20,yes
+February,Feb 9,Valentine's Day hours,"Added 8 AM to 5 PM for Feb 14 to the hours script, so the bar and Visit page say it on the day",15,yes
+February,Feb 15,Take down Valentine's,"Hid the product, put the normal bar text back, added a redirect for the old preorder link",20,yes
+February,Feb 20,Monthly check,"Clicked every button and link, sent a test form, checked hours, phone view and page titles",45,yes
+February,Feb 24,Eight new photos,"Resized, renamed and wrote alt text for photos sent from the shop, added four to the gallery",50,yes
+February,Feb 27,Month note,Wrote and sent the end-of-month note,15,n/a
+March,Mar 3,Weekly stems price,"Changed $30 to $32 in the three places it appears (homepage, Weekly stems page, FAQ)",20,yes
+March,Mar 6,Wedding form,"Added wedding date and venue fields to the inquiry form, set the email notification subject",40,yes
+March,Mar 14,Easter,Added Easter Sunday hours and a spring bunch product,45,yes
+March,Mar 20,Monthly check,"Full click-through and test form; found the delivery FAQ still said $6, fixed it",45,yes
+March,Mar 28,Mother's Day page,"Built the Mother's Day preorder page and left it disabled until Apr 15",60,yes
+March,Mar 31,Month note,Wrote and sent the end-of-month note,15,n/a
+April,Apr 2,Spring photos,Swapped the card photos on the homepage for spring stems,30,yes
+April,Apr 15,Mother's Day live,"Enabled the page, added it to the menu and the bar, set the order cutoff",30,yes
+April,Apr 18,Monthly check,"Full click-through; the delivery area link in the footer pointed to a deleted page, fixed with a redirect",50,yes
+April,Apr 22,Tulip care post,"Formatted the shop's notes into a blog post with headings, photos, alt text and an SEO title",55,yes
+April,Apr 25,Delivery area,Added a short delivery area section listing the streets and towns covered,45,yes
+April,Apr 29,Month note,Wrote and sent the end-of-month note,15,n/a

@@ -1,0 +1,52 @@
+Tansy Lane Flowers: checks
+
+Old homepage: 1/10
+  FAIL  Page title says what and where: "Home — Tansy Lane Flowers" (25 characters)
+  FAIL  Search description, 70 to 160 characters: missing
+  pass  One main heading (h1): 1 found
+  FAIL  Every photo has alt text: 0 of 4
+  FAIL  Photos come in phone and desktop sizes: 0 of 4 have srcset
+  FAIL  Phone number is a tap-to-call link: number is only inside an image
+  FAIL  Every link goes somewhere real: #instagram, shop-1.html
+  FAIL  Form fields have labels: 1 without a label
+  FAIL  Two font families at most: Dancing Script, Playfair Display, Raleway
+  FAIL  No out-of-date years on the page: 2021, 2022, 2024, 2025
+
+New homepage: 10/10
+  pass  Page title says what and where: "Tansy Lane Flowers | Flower shop in Halden Falls" (48 characters)
+  pass  Search description, 70 to 160 characters: 151 characters
+  pass  One main heading (h1): 1 found
+  pass  Every photo has alt text: 6 of 6
+  pass  Photos come in phone and desktop sizes: 6 of 6 have srcset
+  pass  Phone number is a tap-to-call link: 4 tel: links
+  pass  Every link goes somewhere real: 21 links checked
+  pass  Form fields have labels: 1 labelled
+  pass  Two font families at most: Cormorant Garamond, Instrument Sans
+  pass  No out-of-date years on the page: none
+
+Old text colors: 0/3 pass 4.5 to 1
+  FAIL  Body text #A0A0A0 on #FFFFFF: 2.61 to 1
+  FAIL  Nav links #888888 on #FFFFFF: 3.54 to 1
+  FAIL  Footer text #999999 on #333333: 4.43 to 1
+
+New text colors: 8/8 pass 4.5 to 1
+  pass  Body text #2B2220 on #FBF7F1: 14.55 to 1
+  pass  Secondary text #5A4D48 on #FBF7F1: 7.6 to 1
+  pass  Links and labels #9E3B4E on #FBF7F1: 6.17 to 1
+  pass  Button text #FFFFFF on #9E3B4E: 6.58 to 1
+  pass  Visit section text #5A4D48 on #F3E3DC: 6.5 to 1
+  pass  Text on dark sections #D9CCC5 on #2E2426: 9.59 to 1
+  pass  Labels on dark sections #F0B9C3 on #2E2426: 8.9 to 1
+  pass  Footer small print #B9AAA3 on #2E2426: 6.69 to 1
+
+Kit: 10/10
+  pass  Custom CSS braces balance: 12 open, 12 close
+  pass  Custom CSS stays small: 40 lines, 11 rules
+  pass  Every CSS block has a comment saying why: 7 numbered comments
+  pass  No !important in the CSS: none
+  pass  URL mappings use the /old -> /new 301 format, nothing else: 4 redirects
+  pass  New page titles 30 to 60 characters: 48, 49, 55, 46, 57, 46
+  pass  New descriptions 70 to 160 characters: 151, 137, 130, 127, 130, 119
+  pass  No two pages share a title: 6 unique
+  pass  Open-today script gives the right line at 12 test times: 12/12 hours cases pass
+  pass  Example months stay inside the 6 hour budget: February 240 min, March 225 min, April 225 min

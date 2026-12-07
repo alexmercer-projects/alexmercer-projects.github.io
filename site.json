@@ -27,7 +27,9 @@
     "Marketing": "Other",
     "Print design": "Other",
     "Shopify": "Websites",
-    "3D modeling": "Other"
+    "3D modeling": "Other",
+    "Squarespace": "Websites",
+    "Branding": "Other"
   },
   "filterOrder": [
     "Websites",

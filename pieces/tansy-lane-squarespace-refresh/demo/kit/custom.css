@@ -1,0 +1,47 @@
+/* Tansy Lane Flowers: Custom CSS for Squarespace 7.1
+   Paste into Website > Website Tools > Custom CSS. Works on every plan.
+   Fonts, colors and buttons are set in Site Styles (see site-styles.md). This file only
+   covers the few things the panels can't do. Check each selector in your browser's
+   inspector before pasting, since Squarespace changes its markup now and then. */
+
+/* 1. Announcement bar: normal case, smaller, no shouting */
+.sqs-announcement-bar-dropzone p {
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  margin: 0;
+}
+
+/* 2. Header button reads as the one main action */
+.header-actions-action--cta a {
+  border-radius: 999px;
+  padding: 0.8em 1.5em;
+}
+
+/* 3. Phone: keep the logo from making the header tall */
+@media screen and (max-width: 767px) {
+  .header-title-logo img {
+    max-height: 38px;
+    width: auto;
+  }
+}
+
+/* 4. Phone numbers and emails in text never break across lines */
+.sqs-block-html a[href^="tel:"],
+.sqs-block-html a[href^="mailto:"] {
+  white-space: nowrap;
+  text-underline-offset: 0.2em;
+}
+
+/* 5. Hours table from hours-block.html, with today's row picked out by the footer script */
+.tl-hours { width: 100%; max-width: 440px; border-collapse: collapse; }
+.tl-hours th, .tl-hours td { padding: 0.6em 0.75em; border-bottom: 1px solid #E0C9BF; text-align: left; font-weight: 400; }
+.tl-hours td { text-align: right; font-variant-numeric: tabular-nums; }
+.tl-hours tr[data-today] { background: #FBF7F1; }
+.tl-hours tr[data-today] th, .tl-hours tr[data-today] td { font-weight: 600; }
+
+/* 6. Footer links stay readable on the dark footer theme */
+footer#footer-sections a { text-underline-offset: 0.2em; }
+
+/* 7. A focus ring people can see when they move through the site with a keyboard */
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #9E3B4E; outline-offset: 3px; }
