@@ -203,12 +203,12 @@ function homepage() {
     ...order.flatMap((g) => OLD_SLUG_ALIASES[g] || []),
   ])];
   // Each tile opens the matching filtered work. "Something else" has no work of its own, so it opens that Services row.
-  const STRIP = [['Websites', 'websites'], ['Spreadsheets', 'spreadsheets'], ['Ads', 'ads'], ['Writing', 'writing'], ['Automations', 'automation'], ['Something else', 'something-else']];
+  const STRIP = [['Websites', 'websites'], ['Small apps', 'small-apps'], ['Automations', 'automations'], ['Something else', 'other']];
   const fDl = featured ? ((featured.downloads || []).find((d) => /\.xlsx$/i.test(dlName(d))) || (featured.downloads || [])[0]) : null;
 
   return head({
     title: `${site.name} · websites, small apps, and automations`,
-    description: "I'm Alex, a US-based freelancer. I build websites, small apps, and automations, and I also write, make spreadsheets, and run ads. Email me the job. I can usually start the same day.",
+    description: "I'm Alex, a US-based freelancer. I build websites, small apps, and automations. Email me the job. I can usually start the same day.",
     root: '', canonical: '/', image: '/assets/og.png',
   }) + `
 <main id="main">
@@ -299,7 +299,7 @@ ${pieces.map((p, i) => card(p, i + 1)).join('\n')}
   <div class="wrap about__grid">
     <h2 id="about-title">About</h2>
     <div class="about__body">
-      <p class="about__lead">I'm Alex, a US-based freelancer. I build websites, small apps, and automations, and I take on writing, spreadsheets, and ads when that's what you need. I work by email, keep flexible hours including evenings and weekends, and I can usually start the same day. Happy to show you a quick example first if that helps.</p>
+      <p class="about__lead">I'm Alex, a US-based freelancer. I build websites, small apps, and automations. I work by email, keep flexible hours including evenings and weekends, and I can usually start the same day. Happy to show you a quick example first if that helps.</p>
       <dl class="expect">
         <div><dt>Replies</dt><dd>I usually reply the same day.</dd></div>
         <div><dt>Turnaround</dt><dd>Small jobs often take a day or two. I'll quote bigger ones before I start.</dd></div>
