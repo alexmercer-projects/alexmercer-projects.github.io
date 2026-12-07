@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tansy Lane Flowers: a Squarespace refresh and monthly care plan (concept demo)</title>
+<meta name="description" content="A tired Squarespace 7.1 site for a made-up flower shop, fixed in Site Styles, page settings and 40 lines of CSS, with an open-today script, redirects and a 6 hour a month care plan.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="after/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Tansy Lane Flowers: a Squarespace refresh and monthly care plan">
+<meta property="og:description" content="Fix the Squarespace site once, then keep it current. Concept demo.">
+<meta property="og:image" content="assets/img/shots/after-desktop.webp">
+<link rel="preload" href="assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/case.css">
+</head>
+<body>
+<div class="am-demo-bar" role="note"><b>Concept demo by Alex Mercer.</b> Tansy Lane Flowers is a made-up shop, and this isn't client work. <a href="https://alexmercerprojects.com/">Back to Alex Mercer's portfolio</a></div>
+
+<header class="top">
+  <a class="top-brand" href="#top"><img src="after/img/favicon.svg" width="22" height="22" alt=""> Tansy Lane <span>Squarespace refresh</span></a>
+  <nav class="top-nav" aria-label="Sections" data-scroll-x>
+    <a href="#audit">What was wrong</a><a href="#styles">Site Styles</a><a href="#seo">Titles</a><a href="#code">Code</a><a href="#care">Monthly care</a><a href="#files">Files</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Squarespace refresh · Monthly care · 2026</p>
+    <h1>Fix the Squarespace site once. <em>Then keep it current.</em></h1>
+    <p class="lede">Tansy Lane Flowers is a made-up flower shop with a very normal problem: a Squarespace site nobody had touched in two years. The phone number was a picture, the order button went to a dead page, and the bar at the top was still selling Valentine's 2025. I fixed it mostly in Site Styles and page settings, with 40 lines of CSS and one small script, then set up a 6 hour a month care plan so it doesn't drift again.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="after/index.html">Open the new site</a>
+      <a class="btn" href="before/index.html">See the old one</a>
+      <a class="btn btn-quiet" href="downloads/tansy-lane-site-care-kit.zip" download>Care kit <span class="btn-meta" data-zip></span></a>
+    </div>
+    <dl class="hero-facts">
+      <div><dt>Problems fixed</dt><dd>12</dd></div>
+      <div><dt>CSS lines</dt><dd data-css-lines>40</dd></div>
+      <div><dt>Monthly hours</dt><dd>6</dd></div>
+      <div><dt>Checks</dt><dd data-checks>28/28</dd></div>
+    </dl>
+  </div>
+  <div class="hero-visual">
+    <div class="view-toggle" role="group" aria-label="Screen size">
+      <button type="button" class="on" data-view="desktop" aria-pressed="true">Computer</button>
+      <button type="button" data-view="phone" aria-pressed="false">Phone</button>
+    </div>
+    <figure class="compare" data-view="desktop" style="--pos:50%">
+      <div class="compare-pane compare-after">
+        <img class="v-desktop" src="assets/img/shots/after-desktop.webp" width="1440" height="900" alt="The new homepage: Seasonal flowers, wrapped while you wait, with order and call buttons next to a photo of a wrapped bouquet">
+        <img class="v-phone" src="assets/img/shots/after-phone.webp" width="585" height="1266" alt="The new homepage on a phone, with the photo on top and the headline below" loading="lazy">
+      </div>
+      <div class="compare-pane compare-before">
+        <img class="v-desktop" src="assets/img/shots/before-desktop.webp" width="1440" height="900" alt="The old homepage: a pink Valentine's 2025 bar, a script logo and white text over a busy photo of wrapped flowers">
+        <img class="v-phone" src="assets/img/shots/before-phone.webp" width="585" height="1266" alt="The old homepage on a phone, with the headline over the busy photo" loading="lazy">
+      </div>
+      <div class="compare-handle" aria-hidden="true"><span></span></div>
+      <span class="compare-tag tag-before">Before</span><span class="compare-tag tag-after">After</span>
+      <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the old and new homepage">
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="audit">
+  <div class="sec-head">
+    <p class="k">01 · Audit</p>
+    <h2>Twelve things a customer would trip over</h2>
+    <p>I went through the old homepage the way a customer would, on a phone and on a computer, and wrote down everything that got in the way of ordering or visiting. None of it needed a new template. Click a problem to find it on the page.</p>
+  </div>
+  <div class="audit">
+    <div class="audit-shot" data-scroll-x>
+      <div class="audit-inner">
+        <img src="assets/img/shots/before-full.webp" width="1000" height="2269" alt="The whole old homepage, top to bottom, with numbered markers on each problem" loading="lazy">
+        <div class="pins" id="pins"></div>
+      </div>
+    </div>
+    <ol class="audit-list" id="audit-list"></ol>
+  </div>
+</section>
+
+<section class="sec" id="styles">
+  <div class="sec-head">
+    <p class="k">02 · Site Styles</p>
+    <h2>Settings first, CSS last</h2>
+    <p>Most of the new look is panel work. Fonts, colors and buttons are set once in Site Styles, so the shop can still change a color or a heading later without a stylesheet getting in the way. CSS only covers what the panels can't do.</p>
+  </div>
+  <div class="styles">
+    <div class="panel">
+      <p class="k">Fonts</p>
+      <div class="type-row old">
+        <span class="t-old-1">Tansy Lane</span><span class="t-old-2">Welcome!</span><span class="t-old-3">Fresh flowers for every occasion</span>
+        <small>Before: Dancing Script, Playfair Display italic, Raleway Light</small>
+      </div>
+      <div class="type-row new">
+        <span class="t-new-1">Seasonal flowers</span><span class="t-new-2">Wrapped while you wait. Order by 2 PM.</span>
+        <small>After: Cormorant Garamond 600 for headings, Instrument Sans for everything else</small>
+      </div>
+      <div class="btn-row">
+        <span class="b-old-1">ORDER NOW</span><span class="b-old-2">SUBMIT</span><span class="arrow">→</span><span class="b-new-1">Order for pickup</span><span class="b-new-2">Call the shop</span>
+      </div>
+      <p class="k themes-k">Section themes</p>
+      <div class="themes">
+        <div class="theme" style="background:#FBF7F1;color:#2B2220"><b>Lightest 1</b><span>Most sections</span><i style="background:#9E3B4E"></i></div>
+        <div class="theme" style="background:#F3E3DC;color:#2B2220"><b>Light 1</b><span>Visit</span><i style="background:#9E3B4E"></i></div>
+        <div class="theme" style="background:#2E2426;color:#F4E9E2"><b>Dark 1</b><span>Weddings, footer, bar</span><i style="background:#FBF7F1"></i></div>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="k">Colors and contrast</p>
+      <div class="swatches" id="swatches"></div>
+      <table class="mini" id="contrast"><thead><tr><th>Text</th><th>Pair</th><th>Ratio</th><th></th></tr></thead><tbody></tbody></table>
+      <p class="fine">WCAG AA asks for 4.5 to 1 for normal text. Ratios are worked out by <code>tools/build.py</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="seo">
+  <div class="sec-head">
+    <p class="k">03 · Page settings</p>
+    <h2>Page titles that say what and where</h2>
+    <p>Every page was titled with its menu name and nothing else, and none had a description, so search results showed whatever text Google picked. Each page now has its own title and a description written for the person searching.</p>
+  </div>
+  <div class="serp-pair">
+    <div class="serp"><p class="k">Before</p><p class="serp-url">tansylaneflowers.example</p><p class="serp-title">Home — Tansy Lane Flowers</p><p class="serp-desc">VALENTINES DAY 2025 PRE-ORDERS ARE OPEN!!! Click here to order » Home Shop About Us Weddings Blog Contact Welcome to Tansy Lane Flowers! Fresh ...</p></div>
+    <div class="serp good"><p class="k">After</p><p class="serp-url">tansylaneflowers.example</p><p class="serp-title">Tansy Lane Flowers | Flower shop in Halden Falls</p><p class="serp-desc">Seasonal bouquets, weekly flower subscriptions and wedding flowers from a small shop on Mill Street in Halden Falls. Order by 2 PM for same-day pickup.</p></div>
+  </div>
+  <div class="table-wrap" data-scroll-x>
+    <table class="seo-table" id="seo-table"><thead><tr><th>Page</th><th>Old title</th><th>New title</th><th>New description</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<section class="sec" id="code">
+  <div class="sec-head">
+    <p class="k">04 · Code</p>
+    <h2>Forty lines of CSS and one small script</h2>
+    <p>The CSS goes in the Custom CSS panel, which every plan has. The script goes in Code Injection, which needs the Core plan or higher. On Basic, skip the script and type the hours into the bar by hand. Every block is commented so whoever has the site next knows why it's there.</p>
+  </div>
+  <div class="code-grid">
+    <div class="code-box">
+      <div class="tabs" role="tablist" id="code-tabs" data-scroll-x></div>
+      <div class="code-head"><span id="code-where"></span><button type="button" class="copy" id="copy">Copy</button></div>
+      <pre class="code" id="code-view" tabindex="0" data-scroll-x><code></code></pre>
+    </div>
+    <div class="try">
+      <p class="k">Try the open-today line</p>
+      <p class="try-intro">The script reads the shop's hours and holiday list in New York time and writes one line into the bar and the Visit page. Pick a day and a time.</p>
+      <label class="fld"><span>Day</span>
+        <select id="try-day">
+          <option value="2026-12-07">Monday, Dec 7</option>
+          <option value="2026-12-08" selected>Tuesday, Dec 8</option>
+          <option value="2026-12-11">Friday, Dec 11</option>
+          <option value="2026-12-12">Saturday, Dec 12</option>
+          <option value="2026-12-13">Sunday, Dec 13</option>
+          <option value="2026-12-24">Thursday, Dec 24 (Christmas Eve)</option>
+          <option value="2026-12-25">Friday, Dec 25 (closed)</option>
+          <option value="2027-02-14">Sunday, Feb 14 (Valentine's Day)</option>
+        </select>
+      </label>
+      <label class="fld"><span>Time <b id="try-time-label">10:30 AM</b></span>
+        <input id="try-time" type="range" min="420" max="1200" step="15" value="630">
+      </label>
+      <div class="bar-preview" aria-live="polite"><span id="try-out"></span> <u>Hours and pickup</u></div>
+      <p class="fine">This is the same file that's in the kit, running here on the page. 12 fixed test times run on every build.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="care">
+  <div class="sec-head">
+    <p class="k">05 · Monthly care</p>
+    <h2>Six hours a month, so it doesn't go stale again</h2>
+    <p>The old site didn't break all at once. Hours changed, a sale ended, a page moved, and nobody owned the fix. The care plan is a fixed block of time each month for whatever the shop sends, plus one check of everything that tends to break.</p>
+  </div>
+  <div class="care-steps">
+    <div class="step"><span class="n">1</span><h3>The shop sends a change</h3><p>One email per change, with the words, the page and the date it goes live and comes down. Phone photos are fine. The template is in the kit.</p></div>
+    <div class="step"><span class="n">2</span><h3>It goes live within two working days</h3><p>Checked logged out, on a phone and a computer, then written in the log with the time it took.</p></div>
+    <div class="step"><span class="n">3</span><h3>A note at the end of the month</h3><p>What changed, the time used, anything that broke, and what's coming up next month.</p></div>
+  </div>
+
+  <div class="log-box">
+    <div class="log-head">
+      <div><p class="k">Example update log</p><p class="fine">Made-up entries to show how a month gets tracked. None of this happened.</p></div>
+      <div class="tabs small" role="tablist" id="log-tabs"></div>
+    </div>
+    <div class="budget"><div class="budget-bar"><span id="budget-fill"></span></div><p id="budget-text"></p></div>
+    <div class="table-wrap" data-scroll-x><table class="log" id="log"><thead><tr><th>Date</th><th>Request</th><th>What changed</th><th class="num">Minutes</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="care-grid">
+    <div class="panel">
+      <div class="panel-head"><p class="k">The monthly check</p><button type="button" class="link-btn" id="check-reset">Clear ticks</button></div>
+      <p class="fine">About 45 minutes. Tick through it here; the ticks stay in this browser.</p>
+      <div id="checklist"></div>
+    </div>
+    <div class="panel note">
+      <p class="k">Example month note</p>
+      <div class="mail" id="mail"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="files">
+  <div class="sec-head">
+    <p class="k">06 · Files</p>
+    <h2>The care kit</h2>
+    <p>Everything above in one zip, with a README saying which panel each file goes in. The checks run on the old page, the new page and the kit every time the build runs.</p>
+  </div>
+  <div class="files-grid">
+    <div class="panel">
+      <table class="mini files" id="files-table"><thead><tr><th>File</th><th class="num">Size</th></tr></thead><tbody></tbody></table>
+      <a class="btn btn-solid" href="downloads/tansy-lane-site-care-kit.zip" download>Download the care kit <span class="btn-meta" data-zip></span></a>
+      <p class="k kit-k">Kit checks <span id="kit-score"></span></p>
+      <ul class="check-list" id="kit-list"></ul>
+    </div>
+    <div class="panel checks">
+      <div class="score"><div><p class="k">Old homepage</p><p class="big" id="score-before"></p></div><div><p class="k">New homepage</p><p class="big good" id="score-after"></p></div></div>
+      <ul class="check-list" id="check-list"></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p><b>About this demo.</b> Tansy Lane Flowers, Halden Falls, the prices, the old site and the update log are all made up, and this isn't client work. Both sites are HTML rebuilds laid out like a Squarespace 7.1 site so you can click through them. The CSS, script, redirects and settings are written for Squarespace.</p>
+    <p><b>Photos</b> from Wikimedia Commons, all CC0: Lizzie, Alisa Anton, Leonardo Wong, Désirée Fawn, chun myeon and Sweet Ice Cream Photography (via Unsplash), and Gerda Arendt and Kurt Kaiser. <b>Fonts</b> under the SIL Open Font License: Newsreader, Hanken Grotesk, DM Mono, Cormorant Garamond, Instrument Sans, and on the old site Dancing Script, Playfair Display and Raleway. Code is MIT.</p>
+    <p><a href="https://github.com/alexmercer-projects/tansy-lane-squarespace-refresh">Source on GitHub</a> · <a href="https://alexmercerprojects.com/">Alex Mercer's portfolio</a></p>
+  </div>
+</footer>
+
+<script src="data/report.js"></script>
+<script src="kit/hours.js"></script>
+<script src="assets/js/case.js"></script>
+</body>
+</html>

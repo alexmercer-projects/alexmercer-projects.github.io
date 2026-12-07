@@ -1,0 +1,56 @@
+/* The old site: three font families, light grey text, two button styles. Kept this way on purpose. */
+@font-face{font-family:"Dancing Script";src:url(../assets/fonts/DancingScript.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(../assets/fonts/PlayfairDisplay.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Raleway";src:url(../assets/fonts/Raleway.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#a0a0a0;font:300 15px/1.8 "Raleway",sans-serif}
+img{max-width:100%;display:block}
+a{color:#c2185b}
+.am-demo-bar{background:#16211b;color:#e9e4d6;font:400 13px/1.4 system-ui,sans-serif;text-align:center;padding:9px 16px}
+.am-demo-bar b{color:#fff}.am-demo-bar a{color:#fff;font-weight:600;margin-left:6px;white-space:nowrap}
+.shot .am-demo-bar{display:none}
+.announce{background:#c2185b;text-align:center;padding:10px 14px;font:600 12px/1.4 "Raleway",sans-serif;letter-spacing:.12em}
+.announce a{color:#fff;text-decoration:none}
+.hdr{display:flex;flex-direction:column;align-items:center;padding:34px 20px 18px;border-bottom:1px solid #eee}
+.logo{font:700 58px/1.1 "Dancing Script",cursive;color:#c2185b;text-decoration:none;text-align:center}
+.nav{display:flex;gap:34px;margin-top:16px}
+.nav a{font:500 13px/1 "Raleway",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#888;text-decoration:none}
+.nav a.on{color:#c2185b;border-bottom:1px solid #c2185b;padding-bottom:4px}
+.burger{display:none}
+.hero{height:620px;background-size:cover;background-position:center 20%;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero-in{padding:20px}
+.hero h1{font:italic 400 64px/1.15 "Playfair Display",serif;color:#fff;margin:0 0 10px}
+.hero p{font:300 22px/1.5 "Raleway",sans-serif;color:#fff;margin:0 0 30px}
+.btn-old{display:inline-block;border:2px solid #fff;color:#fff;padding:14px 38px;font:600 13px/1 "Raleway",sans-serif;letter-spacing:.25em;text-decoration:none}
+section h2{font:400 40px/1.2 "Playfair Display",serif;color:#555;text-align:center;margin:0 0 26px}
+.about,.services,.hours,.blog,.news{padding:80px 20px}
+.about p{max-width:860px;margin:0 auto;text-align:center}
+.services{background:#fafafa}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1100px;margin:0 auto;text-align:center}
+.grid3 h3{font:700 36px/1.2 "Dancing Script",cursive;color:#c2185b;margin:18px 0 6px}
+.grid3 p{margin:0}
+.call{padding:0 20px 0;max-width:1100px;margin:40px auto 0}
+.hours{text-align:center}.hours p{margin:0}.hours .small{font-size:12px;font-style:italic;margin-top:8px}
+.blog{text-align:center;background:#fafafa}.post span{display:block;font-size:12px;letter-spacing:.15em}.post a{font:italic 22px "Playfair Display",serif;color:#555}
+.news{text-align:center}
+.nl{display:flex;justify-content:center;gap:0;max-width:520px;margin:0 auto}
+.nl input{flex:1;min-width:0;border:1px solid #ddd;padding:14px;font:300 14px "Raleway",sans-serif}
+.nl button{background:#c2185b;color:#fff;border:0;padding:0 26px;font:600 12px "Raleway",sans-serif;letter-spacing:.2em;border-radius:22px;margin-left:8px}
+.ftr{background:#333;color:#999;text-align:center;padding:40px 20px;font-size:13px}
+.ftr p{margin:0 0 12px}.ig{color:#999}
+.notfound{text-align:center;padding:120px 20px}.notfound h1{font:400 48px "Playfair Display",serif;color:#555}.notfound .btn-old{color:#c2185b;border-color:#c2185b}
+@media (max-width:767px){
+  .hdr{flex-direction:row;justify-content:space-between;padding:16px 18px;align-items:center}
+  .logo{font-size:34px;text-align:left;line-height:1}
+  .nav{display:none}
+  .menu-open .nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:120px;background:#fff;padding:20px;gap:18px;z-index:5;box-shadow:0 10px 20px rgba(0,0,0,.1)}
+  .burger{display:flex;flex-direction:column;gap:5px;background:none;border:0;padding:8px}
+  .burger span{display:block;width:24px;height:2px;background:#888}
+  .hero{height:520px}
+  .hero h1{font-size:40px}
+  .hero p{font-size:17px}
+  section h2{font-size:30px}
+  .about,.services,.hours,.blog,.news{padding:56px 18px}
+  .grid3{grid-template-columns:1fr}
+  .about p{font-size:13px;text-align:justify}
+}

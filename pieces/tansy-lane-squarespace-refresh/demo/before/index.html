@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home — Tansy Lane Flowers</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="am-demo-bar" role="note"><b>Concept demo by Alex Mercer.</b> This is the made-up "before" site for Tansy Lane Flowers, rebuilt in HTML. Not client work. <a href="../index.html">Back to the write-up</a></div>
+
+<div class="announce"><a href="shop-1.html">VALENTINES DAY 2025 PRE-ORDERS ARE OPEN!!! Click here to order &raquo;</a></div>
+
+<header class="hdr">
+  <a class="logo" href="index.html">Tansy Lane Flowers</a>
+  <button class="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="nav">
+    <a href="index.html" class="on">Home</a>
+    <a href="shop-1.html">Shop</a>
+    <a href="#about">About Us</a>
+    <a href="#services">Weddings</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" style="background-image:url(img/IMG_4471.jpg)">
+  <div class="hero-in">
+    <h1>Welcome to Tansy Lane Flowers!</h1>
+    <p>Fresh flowers for every occasion in Halden Falls and beyond</p>
+    <a class="btn-old" href="shop-1.html">ORDER NOW</a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About Us</h2>
+  <p>Tansy Lane Flowers is a family owned flower shop located in the heart of Halden Falls. We have been providing beautiful fresh flowers to the community for many years and we pride ourselves on our excellent customer service and attention to detail. Whether you are looking for a special arrangement for a birthday, anniversary, wedding, funeral or just because, our talented designers will work with you to create something truly unique and special that you and your loved ones will cherish. We use only the freshest flowers available and we source locally whenever possible. Stop by the shop today to see our selection or give us a call to place an order. We look forward to serving you!</p>
+</section>
+
+<section class="services" id="services">
+  <h2>Our Services</h2>
+  <div class="grid3">
+    <div><img src="img/IMG_4502.jpg"><h3>Weddings</h3><p>Let us make your special day even more beautiful with custom wedding flowers.</p></div>
+    <div><img src="img/IMG_4519.jpg"><h3>Everyday</h3><p>Fresh arrangements for any reason or no reason at all.</p></div>
+    <div><img src="img/IMG_4533.jpg"><h3>Sympathy</h3><p>Thoughtful tributes to honor your loved one.</p></div>
+  </div>
+</section>
+
+<section class="call"><img src="img/call-us-banner.png"></section>
+
+<section class="hours" id="contact">
+  <h2>Visit Us</h2>
+  <p>14 Mill St, Halden Falls</p>
+  <p>Hours: Mon-Fri 9-5:30, Sat 9-3, Sun Closed</p>
+  <p class="small">*Holiday Hours: Dec 24th 9-1, CLOSED Dec 25th &amp; 26th, 2024*</p>
+  <p>Email us at hello@example.com</p>
+</section>
+
+<section class="blog" id="blog">
+  <h2>From the Blog</h2>
+  <div class="post"><span>April 12, 2022</span><a href="#blog">Spring is here!! Come see our tulips</a></div>
+</section>
+
+<section class="news">
+  <h2>Sign Up For Our Newsletter</h2>
+  <form class="nl" onsubmit="return false"><input type="email" placeholder="Email Address"><button type="submit">SUBMIT</button></form>
+</section>
+
+<footer class="ftr">
+  <p>&copy; 2021 Tansy Lane Flowers &nbsp;|&nbsp; 14 Mill St Halden Falls</p>
+  <a class="ig" href="#instagram"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+</footer>
+<script>
+document.querySelector('.burger').addEventListener('click',()=>document.body.classList.toggle('menu-open'));
+if(location.search.includes('shot'))document.documentElement.classList.add('shot');
+</script>
+</body>
+</html>
