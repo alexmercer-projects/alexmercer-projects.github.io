@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting started | Linden Field Psychology</title>
 <meta name="description" content="How to request an appointment, what to expect and how to reach Linden Field Psychology. A concept demo, not a real practice.">
-<meta name="robots" content="noindex">
+
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="images/icon.png">
 </head>
@@ -23,6 +23,7 @@
   </div>
 </header>
 
+<!-- Phone menu (opens from the button above on small screens) -->
 <div class="sheet" id="sheet" hidden>
   <nav aria-label="Mobile"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="start.html" aria-current="page">Getting started</a><a href="start.html#contact">Contact</a></nav>
   <div class="extra">
@@ -30,6 +31,7 @@
   </div>
 </div>
 
+<!-- Booking bar pinned to the bottom of a phone screen -->
 <div class="dock" role="region" aria-label="Request an appointment or call">
   <a class="btn" href="https://www.example.com/portal">Request an appointment</a>
   <a class="call" href="tel:+15550143862" aria-label="Call (555) 014-3862"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5h3.600l1.800 4.600-2.300 1.600a12 12 0 0 0 6 6l1.600-2.300 4.600 1.800v3.600a1.7 1.7 0 0 1-1.900 1.7A17 17 0 0 1 3.500 5.400a1.7 1.7 0 0 1 1.7-1.900Z"/></svg></a>
@@ -38,33 +40,33 @@
 <main>
 <section class="top"><div class="wrap"><h1>getting started</h1></div></section>
 
+<!-- Four steps. To add or remove a step, copy or delete one li. The step numbers are typed in by hand. -->
 <section class="steps wrap">
   <ol>
-    <li><b>1</b><div><h2>Request</h2><p>Select &ldquo;Request an appointment&rdquo; to open the patient portal. On this demo, that button goes to a placeholder page.</p></div></li>
-    <li><b>2</b><div><h2>Sign up</h2><p>New patients would create an account when the portal asks. Nothing here collects health information.</p></div></li>
+    <li><b>1</b><div><h2>Request</h2><p>Select &ldquo;Request an appointment&rdquo; to open the patient portal.</p></div></li>
+    <li><b>2</b><div><h2>Sign up</h2><p>New patients create an account when the portal asks.</p></div></li>
     <li><b>3</b><div><h2>Complete</h2><p>Follow the portal&rsquo;s steps to finish your request.</p></div></li>
     <li><b>4</b><div><h2>Meet</h2><p>Join your telehealth session from the portal.</p></div></li>
   </ol>
   <div class="go"><a class="btn btn-lg" href="https://www.example.com/portal">Request an appointment</a></div>
 </section>
 
+<!-- Common questions. Each details block is one question. -->
 <section class="sage know" id="questions">
-  <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V84C90 78 150 62 226 56 300 50 352 72 432 74 520 76 574 40 668 34 748 29 800 62 886 66 972 70 1030 44 1104 26 1170 10 1234 34 1300 48 1352 58 1398 58 1440 54V110Z"/></svg>
   <div class="wrap side">
     <h2>good to know</h2>
     <div class="acc">
       <details open><summary>What does it cost?</summary>
-        <p>This is a private pay practice. For current rates, call <a href="tel:+15550143862">(555) 014-3862</a>. The number is a placeholder.</p></details>
+        <p>This is a private pay practice. For current rates, call <a href="tel:+15550143862">(555) 014-3862</a>.</p></details>
       <details><summary>Do you take insurance?</summary><p>No. This is a private pay practice.</p></details>
-      <details><summary>How does telehealth work?</summary><p>Every session is by telehealth, and there is no physical office. In this example, Dr. Linden sees patients who are in the same state as the practice at the time of their session.</p></details>
-      <details><summary>What should I know before booking?</summary><p>New patients request an appointment through the patient portal and create an account there. On this demo, the portal link is a placeholder and does not collect information.</p></details>
+      <details><summary>How does telehealth work?</summary><p>Every session is by telehealth. In this demo, Dr. Linden sees patients who are in the same state as the practice at the time of their session.</p></details>
+      <details><summary>What should I know before booking?</summary><p>New patients request an appointment through the patient portal and create an account there.</p></details>
       <details><summary>What if I need to cancel?</summary><p>You can find the cancellation policy in the patient portal.</p></details>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
-  <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V70C78 66 136 40 222 46 314 52 356 84 452 86 548 88 596 58 692 60 786 62 830 92 926 88 1016 84 1058 48 1154 46 1246 44 1288 74 1366 74 1396 74 1422 68 1440 64V110Z"/></svg>
   <div class="wrap">
     <h2>contact</h2>
     <div class="reach">
@@ -75,14 +77,15 @@
       </div>
       <div>
         <p><b>Telehealth only</b>No physical office. In this demo, sessions are for people in the same state as the practice.</p>
-        <p><b>Hours</b>Tuesday and Thursday, 10 AM to 4 PM<br>Sunday, 11 AM to 2 PM</p>
+        <!-- Scheduling. Keep in step with the home page and the Scheduling section on the Services page. -->
+        <p><b>Scheduling</b>Premium appointment slots before and after business hours and on weekends.</p>
       </div>
     </div>
   </div>
 </section>
 </main>
+
 <footer class="foot">
-  <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V72C70 68 140 50 214 46 290 42 340 70 420 72 494 74 540 22 630 16 712 11 764 60 846 66 930 72 980 52 1060 48 1140 44 1180 70 1262 74 1330 77 1392 62 1440 58V110Z"/></svg>
   <div class="wrap">
     <p class="crisis">If you are in crisis or thinking about harming yourself, call or text&nbsp;<a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) or call&nbsp;<a href="tel:911">911</a>. This practice cannot respond to emergencies.</p>
     <div class="cols">
@@ -94,6 +97,5 @@
   </div>
 </footer>
 <script src="script.js"></script>
-
 </body>
 </html>

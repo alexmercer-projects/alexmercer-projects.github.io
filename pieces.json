@@ -102,13 +102,13 @@
     "folder": "linden-field-psychology",
     "summary": "A four-page site for a psychology practice, with home, services, about, and a getting started page. Intake goes through a placeholder portal, sessions are by telehealth, and the site itself does not collect health information.",
     "cover": "linden-field-psychology/cover.webp",
-    "coverAlt": "Linden Field Psychology homepage, with the headline Therapy that leaves room to talk things through and a Request an appointment button",
+    "coverAlt": "Linden Field Psychology homepage, with a Yosemite Valley sunset photo, the line Therapy for discovering meaning, one moment at a time, and a Request an appointment button",
     "demo": "linden-field-psychology/demo/index.html",
     "demoLabel": "Open the live site",
     "gallery": [
       {
         "src": "linden-field-psychology/screenshots/desktop.webp",
-        "alt": "The homepage on a wide screen, including the hours and introduction"
+        "alt": "The homepage on a wide screen, with the sunset hero, the rise, meaning, presence line and the service rows"
       },
       {
         "src": "linden-field-psychology/screenshots/about.webp",

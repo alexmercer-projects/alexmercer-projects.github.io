@@ -15,7 +15,7 @@ Small professional-service websites, especially therapy or wellness practices th
 ## Key features
 
 - Four linked pages with a sticky header, a phone menu and a booking bar
-- Home page with a cloud film, service rows, hours and a short introduction
+- Home page with a moving sunset film over Yosemite Valley, service rows, appointment slots and a short introduction
 - Services page with individual, couples and group offerings plus example specialties
 - About page with a placeholder portrait, placeholder credentials and a short bio
 - Getting started steps that point at a placeholder patient portal, plus common questions

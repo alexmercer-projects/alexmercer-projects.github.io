@@ -1,34 +1,55 @@
 /*
-  Home page only: the cloud video in the top section.
+  Home page only: Tunnel View hero video.
+  This is the real photo with gentle motion.
+  Picks the landscape file on wide screens and the vertical file on phones.
+  People who ask for less motion just see the still photo.
 */
-const film = document.getElementById('film'), last = document.getElementById('last');
+(function () {
+  const film = document.getElementById('hero-film');
+  if (!film) return;
 
-// People who ask their device for less motion get the first frame and no movement
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  film.removeAttribute('autoplay');
-  film.querySelectorAll('source').forEach(s => s.remove());
-  film.load();
-} else {
-  film.setAttribute('autoplay', '');
-  film.preload = 'auto';
-  film.play().catch(() => {});
-}
+  const phone = matchMedia('(max-width: 640px)');
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Hold the final frame on top and dissolve it as the film restarts,
-// so the loop has no visible jump
-film.loop = false;
-film.addEventListener('ended', () => {
-  try {
-    last.width = film.videoWidth;
-    last.height = film.videoHeight;
-    last.getContext('2d').drawImage(film, 0, 0);
-    last.style.transition = 'none';
-    last.style.opacity = 1;
-  } catch (e) { /* no dissolve, just loop */ }
-  film.currentTime = 0;
-  film.play().catch(() => {});
-  film.addEventListener('timeupdate', () => {
-    last.style.transition = 'opacity 1.2s linear';
-    last.style.opacity = 0;
-  }, { once: true });
-});
+  const desktop = 'videos/tunnel-view-animated-desktop.mp4';
+  const mobile = 'videos/tunnel-view-animated-mobile.mp4';
+  const posterD = 'images/tunnel-view-animated-desktop.webp';
+  const posterM = 'images/tunnel-view-animated-mobile.webp';
+
+  function apply() {
+    const next = phone.matches ? mobile : desktop;
+    const poster = phone.matches ? posterM : posterD;
+
+    if (quiet.matches) {
+      film.removeAttribute('autoplay');
+      film.removeAttribute('src');
+      film.removeAttribute('data-src');
+      film.poster = poster;
+      film.load();
+      return;
+    }
+
+    film.poster = poster;
+    film.muted = true;
+    film.defaultMuted = true;
+    film.loop = true;
+    film.playsInline = true;
+    film.setAttribute('muted', '');
+    film.setAttribute('autoplay', '');
+    film.setAttribute('loop', '');
+    film.setAttribute('playsinline', '');
+    if (film.getAttribute('data-src') === next && film.src) {
+      film.play().catch(function () {});
+      return;
+    }
+    film.setAttribute('data-src', next);
+    film.src = next;
+    film.preload = 'auto';
+    film.load();
+    film.play().catch(function () {});
+  }
+
+  apply();
+  phone.addEventListener('change', apply);
+  quiet.addEventListener('change', apply);
+})();

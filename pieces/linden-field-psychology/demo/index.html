@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Linden Field Psychology | Therapy by telehealth</title>
 <meta name="description" content="Individual, couples and group therapy by telehealth, with Rowan Linden, Ph.D. A concept demo, not a real practice.">
-<meta name="robots" content="noindex">
+
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="images/icon.png">
 </head>
@@ -23,6 +23,7 @@
   </div>
 </header>
 
+<!-- Phone menu (opens from the button above on small screens) -->
 <div class="sheet" id="sheet" hidden>
   <nav aria-label="Mobile"><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="start.html">Getting started</a><a href="start.html#contact">Contact</a></nav>
   <div class="extra">
@@ -30,6 +31,7 @@
   </div>
 </div>
 
+<!-- Booking bar pinned to the bottom of a phone screen -->
 <div class="dock" role="region" aria-label="Request an appointment or call">
   <a class="btn" href="https://www.example.com/portal">Request an appointment</a>
   <a class="call" href="tel:+15550143862" aria-label="Call (555) 014-3862"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5h3.600l1.800 4.600-2.300 1.600a12 12 0 0 0 6 6l1.600-2.300 4.600 1.800v3.600a1.7 1.7 0 0 1-1.900 1.7A17 17 0 0 1 3.500 5.400a1.7 1.7 0 0 1 1.7-1.900Z"/></svg></a>
@@ -37,44 +39,47 @@
 
 <main>
 <section class="hero">
-  <video class="scene film" id="film" muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="none" aria-hidden="true">
-    <source src="images/cloud-drift-desktop.mp4" type="video/mp4" media="(min-width: 861px)">
-    <source src="images/cloud-drift-mobile.mp4" type="video/mp4">
-  </video>
-  <canvas class="scene last" id="last" aria-hidden="true"></canvas>
+  <div class="scene">
+    <picture>
+      <source media="(max-width: 640px)" srcset="images/tunnel-view-animated-mobile.webp" width="800" height="1000">
+      <img src="images/tunnel-view-animated-desktop.webp" width="1920" height="1080" alt="Yosemite Valley from Tunnel View under an orange sunset sky" fetchpriority="high">
+    </picture>
+    <video class="film" id="hero-film" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+  </div>
   <h1 class="visually-hidden">Linden Field Psychology</h1>
-  <p class="words"><span>listen</span><span><i aria-hidden="true">&bull;</i></span><span>steadiness</span><span><i aria-hidden="true">&bull;</i></span><span>care</span></p>
   <div class="say">
     <div>
-      <p>Therapy that leaves room to talk things through, one session at a time.</p>
+      <!-- TEXT: the main promise and the line under it -->
+      <p>Therapy for discovering meaning, one moment at a time.</p>
       <p class="sub">Linden Field Psychology. Individual, couples and group therapy by telehealth.</p>
     </div>
     <a class="btn btn-lg" href="https://www.example.com/portal">Request an appointment</a>
   </div>
-  <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V70C78 66 136 40 222 46 314 52 356 84 452 86 548 88 596 58 692 60 786 62 830 92 926 88 1016 84 1058 48 1154 46 1246 44 1288 74 1366 74 1396 74 1422 68 1440 64V110Z"/></svg>
 </section>
 
+<!-- The three words, in one level line under the opening -->
+<p class="words wrap"><span>rise</span> <i aria-hidden="true">&bull;</i> <span>meaning</span> <i aria-hidden="true">&bull;</i> <span>presence</span></p>
+
+<!-- Services at a glance. Each row links to the matching spot on the Services page. -->
 <section class="pick wrap">
   <a class="row" href="services.html#individual"><b>Individual therapy</b><span>50 minutes<svg class="ico go-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>
   <a class="row" href="services.html#couples"><b>Couples therapy</b><span>50 minutes<svg class="ico go-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>
   <a class="row" href="services.html#group"><b>Group therapy</b><span>80 minutes<svg class="ico go-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>
 </section>
 
+<!-- Premium appointment slots. Keep in step with the Scheduling section on the Services page and the contact details on Getting started. -->
 <section class="sage slots">
-  <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V84C90 78 150 62 226 56 300 50 352 72 432 74 520 76 574 40 668 34 748 29 800 62 886 66 972 70 1030 44 1104 26 1170 10 1234 34 1300 48 1352 58 1398 58 1440 54V110Z"/></svg>
-  <div class="wrap two">
-    <p><b>10 AM to 4 PM</b>Tuesday and Thursday</p>
-    <p><b>11 AM to 2 PM</b>Sunday</p>
-    <p class="note">All sessions by telehealth. Private pay.</p>
+  <div class="wrap">
+    <h2>Premium Appointment Slots Available</h2>
+    <p>Before and after business hours and on weekends.</p>
   </div>
 </section>
 
 <section class="help">
-  <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V70C78 66 136 40 222 46 314 52 356 84 452 86 548 88 596 58 692 60 786 62 830 92 926 88 1016 84 1058 48 1154 46 1246 44 1288 74 1366 74 1396 74 1422 68 1440 64V110Z"/></svg>
   <div class="wrap">
   <h2>here to help with</h2>
-  <p class="flow">anxiety&nbsp;<i aria-hidden="true">&bull;</i> depression&nbsp;<i aria-hidden="true">&bull;</i> grief&nbsp;<i aria-hidden="true">&bull;</i> life changes&nbsp;<i aria-hidden="true">&bull;</i> relationship patterns&nbsp;<i aria-hidden="true">&bull;</i> stress and burnout</p>
-  <p>Dr. Linden works with adults and couples, in individual sessions and in a small weekly group.</p>
+  <p class="flow">anxiety&nbsp;<i aria-hidden="true">&bull;</i> depression&nbsp;<i aria-hidden="true">&bull;</i> trauma and PTSD&nbsp;<i aria-hidden="true">&bull;</i> anger&nbsp;<i aria-hidden="true">&bull;</i> phobias&nbsp;<i aria-hidden="true">&bull;</i> chronic pain&nbsp;<i aria-hidden="true">&bull;</i> sleep&nbsp;<i aria-hidden="true">&bull;</i> meaning and purpose</p>
+  <p>Dr. Linden has clinical experience with children and adolescents, adults, older adults, couples and families.</p>
   <p><a class="more" href="services.html#specialties">See all specialties</a></p>
   </div>
 </section>
@@ -90,13 +95,13 @@
 
 <section class="sky">
   <div class="wrap">
-    <blockquote>You do not have to arrive with a speech. We can start from where you are.</blockquote>
+    <blockquote>From what is discovered, opportunities for mental health emerge.</blockquote>
     <p class="by">Rowan Linden</p>
   </div>
 </section>
 </main>
+
 <footer class="foot">
-  <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V72C70 68 140 50 214 46 290 42 340 70 420 72 494 74 540 22 630 16 712 11 764 60 846 66 930 72 980 52 1060 48 1140 44 1180 70 1262 74 1330 77 1392 62 1440 58V110Z"/></svg>
   <div class="wrap">
     <p class="crisis">If you are in crisis or thinking about harming yourself, call or text&nbsp;<a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) or call&nbsp;<a href="tel:911">911</a>. This practice cannot respond to emergencies.</p>
     <div class="cols">
@@ -104,11 +109,11 @@
       <p><a href="tel:+15550143862">(555) 014-3862</a><br><a href="mailto:hello@example.com">hello@<wbr>example.com</a><br><span class="small">Please don&rsquo;t send health information by email. Use the patient portal instead.</span></p>
     </div>
     <p class="tiny"><a href="https://www.example.com/directory">Therapist directory (example)</a></p>
+    <p class="tiny" id="photo-credit"><a href="https://unsplash.com/photos/the-sun-is-setting-over-the-mountains-and-trees-KqHGlo04ELc">Yosemite Valley</a> photo by <a href="https://unsplash.com/photos/the-sun-is-setting-over-the-mountains-and-trees-KqHGlo04ELc">Leo_Visions</a>, <a href="https://unsplash.com/license">Unsplash License</a>, cropped, resized and animated.</p>
     <p class="copy">&copy; 2026 Linden Field Psychology. Example practice, not a real clinic.</p>
   </div>
 </footer>
 <script src="script.js"></script>
-
 <script src="hero.js"></script>
 </body>
 </html>
