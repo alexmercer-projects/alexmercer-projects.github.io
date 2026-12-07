@@ -2,6 +2,8 @@
 (function () {
   'use strict';
 
+  document.documentElement.classList.add('js');
+
   // ----- Work grid: filters and "show all" -----
   var grid = document.getElementById('work-grid');
   if (grid) {
@@ -12,13 +14,13 @@
     var status = document.getElementById('grid-status');
     var initial = parseInt(grid.getAttribute('data-initial') || '9', 10);
     var expanded = false;
-    var moreHtml = moreBtn ? moreBtn.innerHTML : '';
-    var lessHtml = moreBtn ? moreBtn.getAttribute('data-less') : '';
+    var moreLabel = moreBtn ? moreBtn.textContent : '';
     var current = 'all';
+
+    var featuredCount = items.filter(function (li) { return li.hasAttribute('data-featured'); }).length;
 
     var apply = function (announce) {
       var shown = 0;
-      var featuredCount = items.filter(function (li) { return li.hasAttribute('data-featured'); }).length;
       items.forEach(function (li) {
         // In "All", a featured piece is hidden from the grid because it already sits large above it.
         var isFeatured = li.hasAttribute('data-featured');
@@ -30,13 +32,13 @@
       var total = current === 'all' ? items.length : shown;
       if (moreWrap) moreWrap.hidden = current !== 'all' || (items.length - featuredCount) <= initial;
       if (moreBtn) {
-        moreBtn.innerHTML = expanded ? lessHtml : moreHtml;
+        moreBtn.textContent = expanded ? moreBtn.getAttribute('data-less') : moreLabel;
         moreBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
       }
       if (status && announce) {
         status.textContent = current === 'all'
-          ? (expanded ? 'All ' + items.length + ' pieces.' : 'Showing ' + (shown + featuredCount) + ' of ' + items.length + ' pieces.')
-          : 'Showing ' + total + (total === 1 ? ' piece' : ' pieces') + ' in this category.';
+          ? (expanded ? 'All ' + items.length + ' projects.' : 'Showing ' + (shown + featuredCount) + ' of ' + items.length + ' projects.')
+          : 'Showing ' + total + (total === 1 ? ' project' : ' projects') + ' in this category.';
       }
     };
 
@@ -48,18 +50,17 @@
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         choose(chip, true);
-        // Keep the address in step, so a filtered view can be linked to (index.html#spreadsheets).
+        // Give the current view a bookmarkable address.
         var slug = chip.getAttribute('data-slug');
         if (window.history && history.replaceState) history.replaceState(null, '', slug ? '#' + slug : '#work');
       });
     });
 
-    // index.html#websites, #spreadsheets, #ads, #writing or #automation opens the work with that filter on.
     var fromHash = function () {
-      var slug = (location.hash || '').slice(1).toLowerCase();
-      if (slug === 'automations') slug = 'automation';
-      if (!slug) return;
-      var chip = chips.filter(function (c) { return c.getAttribute('data-slug') === slug; })[0];
+      var slug = location.hash.slice(1).toLowerCase();
+      var chip = chips.find(function (c) {
+        return c.dataset.slug === slug || (slug && c.dataset.aliases.split(' ').includes(slug));
+      });
       if (chip) choose(chip, true);
     };
     window.addEventListener('hashchange', fromHash);
@@ -80,14 +81,6 @@
     apply(false);
     fromHash();
   }
-
-  // ----- Phone menu: close after choosing a link, on Escape, or on a tap outside -----
-  Array.prototype.forEach.call(document.querySelectorAll('details.menu'), function (menu) {
-    var summary = menu.querySelector('summary');
-    menu.addEventListener('click', function (e) { if (e.target.closest('.menu__panel a')) menu.open = false; });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; summary.focus(); } });
-    document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-  });
 
   // ----- Copy email -----
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
