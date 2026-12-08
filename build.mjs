@@ -299,7 +299,7 @@ ${pieces.map((p, i) => card(p, i + 1)).join('\n')}
   <div class="wrap about__grid">
     <h2 id="about-title">About</h2>
     <div class="about__body">
-      <p class="about__lead">I'm Alex, a US-based freelancer. I build websites, small apps, and automations. I work by email, keep flexible hours including evenings and weekends, and I can usually start the same day. Happy to show you a quick example first if that helps.</p>
+      <p class="about__lead">I'm Alex, a US-based freelancer. I build websites, small apps, and automations. I work by email, keep flexible hours including evenings and weekends, and I can usually start the same day. Happy to talk it through before you decide.</p>
       <dl class="expect">
         <div><dt>Replies</dt><dd>I usually reply the same day.</dd></div>
         <div><dt>Turnaround</dt><dd>Small jobs often take a day or two. I'll quote bigger ones before I start.</dd></div>
