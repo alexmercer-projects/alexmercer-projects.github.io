@@ -25,7 +25,7 @@
   --read: "Mulish", system-ui, sans-serif;         /* text, and anything with numbers */
   --edge: max(56px, (100vw - 1200px) / 2);          /* one left edge for header, hero and page */
   --bar: 92px;
-  --demo: 44px;                          /* height of the portfolio notice bar at the very top */
+  --demo: 0px;                           /* the portfolio notice bar was removed */
 }
 @view-transition { navigation: auto; }
 * { box-sizing: border-box; }
@@ -240,7 +240,7 @@ h1, h2 { margin: 0; font: 400 clamp(32px, 3.9vw, 54px)/1.12 var(--show); letter-
 }
 
 @media (max-width: 860px) {
-  :root { --bar: 72px; --demo: 112px; --edge: 20px; }
+  :root { --bar: 72px; --demo: 0px; --edge: 20px; }
   body { font-size: 17px; line-height: 1.5; }
   .brand img { height: 52px; }
   .bar .btn { font-size: 16px; padding: 14px 20px; }
@@ -341,5 +341,5 @@ h1, h2 { margin: 0; font: 400 clamp(32px, 3.9vw, 54px)/1.12 var(--show); letter-
   .trio p { margin: 4px 0 0; max-width: none; font-size: 17px; text-wrap: pretty; }
 }
 
-/* Portfolio concept-demo notice, sits above the fixed site header. */
+
 .am-demo-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; box-sizing: border-box; min-height: var(--demo); }

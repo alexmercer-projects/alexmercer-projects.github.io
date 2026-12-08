@@ -1,4 +1,4 @@
-/* EXAMPLE DATA for the Tamarack Build Co. concept demo. Made up. Generated from the same source as the .xlsx. */
+/* EXAMPLE DATA for the Tamarack Build Co.. Generated from the same source as the .xlsx. */
 window.TRACKER_DATA = {
  "project": {
   "business": "Tamarack Build Co.",

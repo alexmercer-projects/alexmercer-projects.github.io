@@ -1,6 +1,6 @@
 # Tansy Lane Flowers: site care kit
 
-Tansy Lane Flowers is a made-up shop. This kit goes with a portfolio demo by Alex Mercer
+This kit goes with a portfolio demo by Alex Mercer
 (https://alexmercerprojects.com/tansy-lane-squarespace-refresh/) and isn't client work.
 Everything here is written for a Squarespace 7.1 site.
 

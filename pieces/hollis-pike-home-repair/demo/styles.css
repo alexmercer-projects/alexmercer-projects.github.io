@@ -1,4 +1,4 @@
-/* Hollis & Pike Home Repair — concept demo. Fonts: Archivo, IBM Plex Mono (SIL OFL 1.1), self-hosted. */
+/* Hollis & Pike Home Repair. Fonts: Archivo, IBM Plex Mono (SIL OFL 1.1), self-hosted. */
 @font-face { font-family: "Archivo"; src: url("fonts/Archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: "Plex Mono"; src: url("fonts/PlexMono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Plex Mono"; src: url("fonts/PlexMono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }

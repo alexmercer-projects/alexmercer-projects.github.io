@@ -1,6 +1,6 @@
 # Quillmere validation report
 
-Concept demo. The fixture data and ratings are examples.
+The fixture data and ratings are examples.
 
 Input file: bad-products.csv
 

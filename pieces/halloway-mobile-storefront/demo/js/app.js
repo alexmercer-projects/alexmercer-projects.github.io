@@ -78,7 +78,7 @@ function viewHome() {
       <div class="hero-actions"><a class="btn btn-primary" href="#/shop">Shop everything</a><a class="btn btn-ghost" href="#/shop?cat=bags">See the bags</a></div>
       <p class="perk">${icon('truck')} Free shipping on orders of ${money(FREE_SHIPPING_THRESHOLD)} and up</p>
     </div>
-    <div class="hero-art">${heroArt()}<span class="stamp" aria-hidden="true">Concept demo · example products</span></div>
+    <div class="hero-art">${heroArt()}</div>
   </section>
   <section class="section" aria-labelledby="cat-h">
     <div class="section-head"><h2 id="cat-h">Shop by category</h2></div>
@@ -498,7 +498,7 @@ function viewAbout() {
   return { title: 'About this demo | Halloway & Co.', html: `
   ${pageHead('About this demo')}
   <div class="prose">
-    <p>Halloway &amp; Co. is a made-up workshop. I built this as a concept demo of a mobile storefront for a small shop: it installs like an app, works offline, and remembers your cart. The products, prices, stock and discount codes are examples, and the checkout takes no payment.</p>
+    <p>I built Halloway &amp; Co. as a mobile storefront for a small shop: it installs like an app, works offline, and remembers your cart. The products, prices, stock and discount codes are examples, and the checkout takes no payment.</p>
     <h2>What's in it</h2>
     <ul>
       <li>Catalog with search, category chips, filters (price, color, in stock) and sorting</li>
