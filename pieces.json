@@ -1,5 +1,45 @@
 [
   {
+    "id": "tamarack-budget-tracker",
+    "title": "Tamarack Build Co.: a project budget and payment tracker",
+    "short": "Budget tracker",
+    "category": "Spreadsheet",
+    "year": 2026,
+    "folder": "tamarack-budget-tracker",
+    "summary": "A budget and payment tracker for a home builder, as a live dashboard and a real Excel file. It shows budget versus paid by category, a filterable payments log, change orders, and missing-receipt flags, all done with formulas.",
+    "cover": "tamarack-budget-tracker/cover.webp",
+    "featured": true,
+    "coverWide": "tamarack-budget-tracker/cover-wide.webp",
+    "coverAlt": "Tamarack Build Co. tracker dashboard: remaining balance, revised budget, paid to date and missing receipts",
+    "demo": "tamarack-budget-tracker/demo/index.html",
+    "demoLabel": "Open the live dashboard",
+    "downloads": [
+      "tamarack-budget-tracker/samples/Tamarack-budget-tracker-DEMO.xlsx",
+      "tamarack-budget-tracker/samples/Tamarack-budget-tracker-DEMO.pdf"
+    ],
+    "gallery": [
+      {
+        "src": "tamarack-budget-tracker/screenshots/detail-budget.webp",
+        "alt": "Budget against paid, by trade, with a progress bar per category"
+      },
+      {
+        "src": "tamarack-budget-tracker/screenshots/detail-payments.webp",
+        "alt": "Payments log with filters and missing-receipt flags"
+      },
+      {
+        "src": "tamarack-budget-tracker/screenshots/detail-workbook.webp",
+        "alt": "The Excel workbook's Budget vs Paid tab"
+      },
+      {
+        "src": "tamarack-budget-tracker/screenshots/mobile.webp",
+        "alt": "The dashboard on a phone"
+      }
+    ],
+    "featuredTitle": "Tamarack Build Co. budget and payment tracker",
+    "featuredLine": "A live dashboard and a real Excel file for a home builder.",
+    "coverPhone": "tamarack-budget-tracker/cover-phone.webp"
+  },
+  {
     "id": "hollis-pike-repair",
     "title": "Hollis & Pike Home Repair: a one-page trades site",
     "short": "Trades website",
@@ -728,46 +768,6 @@
     ],
     "reading": "painter-facebook-posting-plan/samples/facebook-posting-plan-EXAMPLE.md",
     "gallery": []
-  },
-  {
-    "id": "tamarack-budget-tracker",
-    "title": "Tamarack Build Co.: a project budget and payment tracker",
-    "short": "Budget tracker",
-    "category": "Spreadsheet",
-    "year": 2026,
-    "folder": "tamarack-budget-tracker",
-    "summary": "A budget and payment tracker for a home builder, as a live dashboard and a real Excel file. It shows budget versus paid by category, a filterable payments log, change orders, and missing-receipt flags, all done with formulas.",
-    "cover": "tamarack-budget-tracker/cover.webp",
-    "featured": false,
-    "coverWide": "tamarack-budget-tracker/cover-wide.webp",
-    "coverAlt": "Tamarack Build Co. tracker dashboard: remaining balance, revised budget, paid to date and missing receipts",
-    "demo": "tamarack-budget-tracker/demo/index.html",
-    "demoLabel": "Open the live dashboard",
-    "downloads": [
-      "tamarack-budget-tracker/samples/Tamarack-budget-tracker-DEMO.xlsx",
-      "tamarack-budget-tracker/samples/Tamarack-budget-tracker-DEMO.pdf"
-    ],
-    "gallery": [
-      {
-        "src": "tamarack-budget-tracker/screenshots/detail-budget.webp",
-        "alt": "Budget against paid, by trade, with a progress bar per category"
-      },
-      {
-        "src": "tamarack-budget-tracker/screenshots/detail-payments.webp",
-        "alt": "Payments log with filters and missing-receipt flags"
-      },
-      {
-        "src": "tamarack-budget-tracker/screenshots/detail-workbook.webp",
-        "alt": "The Excel workbook's Budget vs Paid tab"
-      },
-      {
-        "src": "tamarack-budget-tracker/screenshots/mobile.webp",
-        "alt": "The dashboard on a phone"
-      }
-    ],
-    "featuredTitle": "Tamarack Build Co. budget and payment tracker",
-    "featuredLine": "A live dashboard and a real Excel file for a home builder.",
-    "coverPhone": "tamarack-budget-tracker/cover-phone.webp"
   },
   {
     "id": "fernhollow-customer-list-cleanup",
