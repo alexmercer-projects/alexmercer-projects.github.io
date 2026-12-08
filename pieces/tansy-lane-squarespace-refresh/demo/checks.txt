@@ -1,7 +1,7 @@
 Tansy Lane Flowers: checks
 
 Old homepage: 1/10
-  FAIL  Page title says what and where: "Home — Tansy Lane Flowers" (25 characters)
+  FAIL  Page title says what and where: "Home - Tansy Lane Flowers" (25 characters)
   FAIL  Search description, 70 to 160 characters: missing
   pass  One main heading (h1): 1 found
   FAIL  Every photo has alt text: 0 of 4

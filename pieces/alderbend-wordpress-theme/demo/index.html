@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alderbend: a from-scratch WordPress block theme (concept demo) · Alex Mercer</title>
-<meta name="description" content="Concept demo: a WordPress block theme written from scratch for a made-up landscaping business, with theme.json tokens, patterns, two custom blocks, tests and a static copy of the rendered site.">
+<title>Alderbend: a from-scratch WordPress block theme · Alex Mercer</title>
+<meta name="description" content="a WordPress block theme written from scratch for a landscaping business, with theme.json tokens, patterns, two custom blocks, tests and a static copy of the rendered site.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4f1ea">
-<meta property="og:title" content="Alderbend: a from-scratch WordPress block theme, concept demo">
-<meta property="og:description" content="Block theme, patterns, two dynamic blocks, a hardened quote form, tests and the rendered site. Made-up business, example content.">
+<meta property="og:title" content="Alderbend: a from-scratch WordPress block theme">
+<meta property="og:description" content="Block theme, patterns, two dynamic blocks, a hardened quote form, tests and the rendered site. Example content.">
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,7 +16,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5039'/%3E%3Cpath d='M8 25C8 13 14 7 25 7c0 11-6 18-17 18Z' fill='%23f4f1ea'/%3E%3C/svg%3E">
 </head>
 <body>
-<div class="am-demo-bar" role="note" style="font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;background:#0f0f0f;color:#f3f3ef;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;position:relative;z-index:50"><span><b>Concept demo by Alex Mercer.</b> Alderbend Landscape Co., its towns, projects and phone number are made up. Example content, not client work.</span><a href="https://alexmercerprojects.com/" style="color:#f3f3ef;text-decoration:underline;text-underline-offset:3px">Back to Alex Mercer&#39;s portfolio</a></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top__inner">
   <a class="logo" href="#main"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 25C8 13 14 7 25 7c0 11-6 18-17 18Z" fill="currentColor"/></svg></span><span class="logo__word"><span>Alderbend</span><small>WordPress block theme</small></span></a>
@@ -28,12 +27,12 @@
   <div>
     <p class="eyebrow">WordPress · Block theme · PHP, theme.json, patterns</p>
     <h1>A WordPress theme written from scratch for a <em>small landscaping business.</em></h1>
-    <p class="lede">No starter theme, no framework, no page builder. A full-site-editing theme for a made-up landscaper: design tokens in <code>theme.json</code>, 16 patterns, two small custom blocks, a quote form that checks and escapes everything, and tests you can read.</p>
+    <p class="lede">No starter theme, no framework, no page builder. A full-site-editing theme for a landscaping company: design tokens in <code>theme.json</code>, 16 patterns, two small custom blocks, a quote form that checks and escapes everything, and tests you can read.</p>
     <div class="cta-row">
       <a class="btn btn--solid" href="site/">Open the demo site</a>
       <a class="btn btn--line" href="https://github.com/alexmercer-projects/alderbend-wordpress-theme">Read the code on GitHub</a>
     </div>
-    <p class="hero__note small muted">Alderbend Landscape Co. is made up, and so are its towns, projects and phone number. This is a concept demo, not client work, and it has not run on a real business's site. The demo site is a static copy of the theme running in a real WordPress; it is explained under <a href="#honest">what was tested</a>.</p>
+    <p class="hero__note small muted">The demo site is a static copy of the theme running in a real WordPress; it is explained under <a href="#honest">what was tested</a>.</p>
   </div>
   <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>localhost, WordPress 7.1.5, Alderbend theme</span></div><img src="img/desktop-home.webp" alt="The Alderbend home page: a headline, a garden illustration in an arch, and a dark facts strip." width="1440" height="1000"></div>
 </section>
@@ -516,7 +515,7 @@ no console errors
   <h2>Three ways to try it.</h2>
   <ol class="steps">
     <li><b>Upload the zip.</b> In WordPress go to Appearance, Themes, Add New, Upload Theme and pick <code>alderbend-theme.zip</code> (273 KB). Activate it. Needs WordPress 6.5 or newer.</li>
-    <li><b>Make the pages.</b> The header links expect pages with the slugs <code>services</code>, <code>projects</code>, <code>about</code> and <code>contact</code>. Set a Home page as the front page and Projects as the posts page. Or let the seed script do it, with the made-up content:
+    <li><b>Make the pages.</b> The header links expect pages with the slugs <code>services</code>, <code>projects</code>, <code>about</code> and <code>contact</code>. Set a Home page as the front page and Projects as the posts page. Or let the seed script do it, with the example content:
 <pre>git clone https://github.com/alexmercer-projects/alderbend-wordpress-theme
 cp -r alderbend-wordpress-theme/theme/alderbend wp-content/themes/
 WP="wp --path=/path/to/wordpress" bash alderbend-wordpress-theme/demo/seed.sh</pre></li>
@@ -557,7 +556,7 @@ WP="wp --path=/path/to/wordpress" bash alderbend-wordpress-theme/demo/seed.sh</p
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
-  <p><b>Alex Mercer</b>. Freelance web developer. This page is a concept demo for a made-up business and is not client work.</p>
+  <p><b>Alex Mercer</b>. Freelance web developer.</p>
   <p>Theme code: GPL v2 or later. Fonts: SIL Open Font License. Illustrations: original, drawn for this demo.</p>
   <p><a href="https://alexmercerprojects.com/">alexmercerprojects.com</a></p>
 </div></footer>

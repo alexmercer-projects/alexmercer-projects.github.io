@@ -1,7 +1,7 @@
 {
-  "name": "Halloway & Co. (concept demo)",
+  "name": "Halloway & Co.",
   "short_name": "Halloway",
-  "description": "Concept demo of a mobile storefront for a made-up waxed canvas and leather workshop. Example products, no payments.",
+  "description": "Mobile storefront for a waxed canvas and leather workshop. Example products, no payments.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

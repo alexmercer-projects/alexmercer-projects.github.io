@@ -1,6 +1,6 @@
-# Tansy Lane Flowers: a Squarespace refresh and monthly care plan (concept demo)
+# Tansy Lane Flowers: a Squarespace refresh and monthly care plan
 
-A fix-up of a tired Squarespace 7.1 site for **Tansy Lane Flowers**, a made-up flower shop in a made-up town, plus a 6 hour a month care plan to keep it current. The shop, its prices, the old site and the update log are all made up. This isn't client work.
+A fix-up of a tired Squarespace 7.1 site for **Tansy Lane Flowers**, a flower shop in a small town, plus a 6 hour a month care plan to keep it current.
 
 Live page: https://alexmercerprojects.com/tansy-lane-squarespace-refresh/
 

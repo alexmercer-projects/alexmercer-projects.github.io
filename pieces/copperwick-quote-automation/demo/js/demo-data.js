@@ -1,4 +1,4 @@
-/* Demo data for the Copperwick quote automation. Every name, town, phone and email is made up. */
+/* Demo data for the Copperwick quote automation. Every name, town, phone and email. */
 var DEMO_SETTINGS = {
   'Business name': 'Copperwick Moving Co.',
   'Reference prefix': 'CWM',

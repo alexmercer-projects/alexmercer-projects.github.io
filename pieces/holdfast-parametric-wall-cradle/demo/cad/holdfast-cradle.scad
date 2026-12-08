@@ -2,7 +2,7 @@
 //  Holdfast Cradle: a parametric wall-mount cradle for box-shaped gear
 //  (routers, power strips, USB hubs, remotes, label printers...)
 //
-//  Concept demo by Alex Mercer for Brindle & Bolt Workshop, a made-up
+//  A parametric model for Brindle & Bolt Workshop, a
 //  small hardware shop. Not a real product, not client work.
 //
 //  Open in OpenSCAD 2021.01 or newer, then Window > Customizer.

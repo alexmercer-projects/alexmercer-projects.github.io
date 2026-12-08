@@ -1,4 +1,4 @@
-/* Alderwick Family Clinic — WCAG 2.2 AA audit report, concept demo by Alex Mercer.
+/* Alderwick Family Clinic: WCAG 2.2 AA audit report
    Fonts: Geist, Geist Mono, Instrument Serif (SIL OFL), self-hosted. Every text color pair here is at least 4.5:1. */
 @font-face { font-family: "Geist"; src: url("../fonts/Geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("../fonts/GeistMono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }

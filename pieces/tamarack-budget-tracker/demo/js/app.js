@@ -1,4 +1,4 @@
-/* Tamarack Build Co. tracker, concept demo. Every figure on the page is calculated here from js/data.js (example data). */
+/* Tamarack Build Co. tracker. Every figure on the page is calculated here from js/data.js (example data). */
 (function () {
   'use strict';
   var D = window.TRACKER_DATA;

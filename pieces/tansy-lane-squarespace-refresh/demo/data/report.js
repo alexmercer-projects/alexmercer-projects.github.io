@@ -46,7 +46,7 @@ window.REPORT = {
   {
    "name": "Page title says what and where",
    "ok": false,
-   "detail": "\"Home — Tansy Lane Flowers\" (25 characters)"
+   "detail": "\"Home - Tansy Lane Flowers\" (25 characters)"
   },
   {
    "name": "Search description, 70 to 160 characters",
@@ -282,37 +282,37 @@ window.REPORT = {
  "seo": [
   {
    "page": "Home",
-   "old_title": "Home — Tansy Lane Flowers",
+   "old_title": "Home - Tansy Lane Flowers",
    "new_title": "Tansy Lane Flowers | Flower shop in Halden Falls",
    "new_description": "Seasonal bouquets, weekly flower subscriptions and wedding flowers from a small shop on Mill Street in Halden Falls. Order by 2 PM for same-day pickup."
   },
   {
    "page": "Shop",
-   "old_title": "Shop — Tansy Lane Flowers",
+   "old_title": "Shop - Tansy Lane Flowers",
    "new_title": "Order flowers for pickup or delivery | Tansy Lane",
    "new_description": "Market bunches, wrapped bouquets and jug arrangements, ready the same day if you order by 2 PM. Delivery anywhere in Halden Falls for $8."
   },
   {
    "page": "Weekly stems",
-   "old_title": "Copy of Shop — Tansy Lane Flowers",
+   "old_title": "Copy of Shop - Tansy Lane Flowers",
    "new_title": "Weekly flower subscription in Halden Falls | Tansy Lane",
    "new_description": "A fresh bunch every Thursday, weekly or every other week. Pick up at the shop or add delivery in town, and skip or pause any week."
   },
   {
    "page": "Weddings",
-   "old_title": "Weddings — Tansy Lane Flowers",
+   "old_title": "Weddings - Tansy Lane Flowers",
    "new_title": "Wedding and event flowers | Tansy Lane Flowers",
    "new_description": "Bouquets, tables and ceremony flowers for weddings of up to 150 guests. Send your date and venue and hear back within two days."
   },
   {
    "page": "Sympathy",
-   "old_title": "Sympathy — Tansy Lane Flowers",
+   "old_title": "Sympathy - Tansy Lane Flowers",
    "new_title": "Sympathy and funeral flowers in Halden Falls | Tansy Lane",
    "new_description": "Funeral and sympathy flowers, delivered to Halden Falls funeral homes and homes. Call the shop and we'll take care of the details."
   },
   {
    "page": "Visit",
-   "old_title": "Contact — Tansy Lane Flowers",
+   "old_title": "Contact - Tansy Lane Flowers",
    "new_title": "Hours, parking and pickup | Tansy Lane Flowers",
    "new_description": "Open Tuesday to Sunday at 14 Mill Street, Halden Falls. Hours, holiday changes, parking and the same-day pickup cutoff."
   }

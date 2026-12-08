@@ -1,5 +1,38 @@
 [
   {
+    "id": "linden-field-psychology",
+    "title": "Linden Field Psychology: a four-page practice site",
+    "short": "Psychology practice site",
+    "category": "Website",
+    "year": 2026,
+    "folder": "linden-field-psychology",
+    "summary": "A four-page site for a psychology practice, with home, services, about, and a getting started page. Intake goes through a placeholder portal, sessions are by telehealth, and the site itself does not collect health information.",
+    "cover": "linden-field-psychology/cover.webp",
+    "coverAlt": "Linden Field Psychology homepage, with a Yosemite Valley sunset photo, the line Therapy for discovering meaning, one moment at a time, and a Request an appointment button",
+    "demo": "linden-field-psychology/demo/index.html",
+    "demoLabel": "Open the live site",
+    "gallery": [
+      {
+        "src": "linden-field-psychology/screenshots/desktop.webp",
+        "alt": "The homepage on a wide screen, with the sunset hero, the rise, meaning, presence line and the service rows"
+      },
+      {
+        "src": "linden-field-psychology/screenshots/about.webp",
+        "alt": "The about page, with the placeholder portrait and credentials"
+      },
+      {
+        "src": "linden-field-psychology/screenshots/mobile.webp",
+        "alt": "The site on a phone"
+      }
+    ],
+    "labelNote": "The practice, clinician, credentials, town and contact details are made up. The portal link and booking times are for show, and the site does not collect health information. Not client work.",
+    "featured": true,
+    "featuredTitle": "Linden Field Psychology: a four-page practice site",
+    "featuredLine": "A calm, phone-friendly site for a therapy practice, with services, an about page and a getting started page.",
+    "featuredWide": "linden-field-psychology/cover-wide.webp",
+    "featuredPhone": "linden-field-psychology/cover-phone.webp"
+  },
+  {
     "id": "tamarack-budget-tracker",
     "title": "Tamarack Build Co.: a project budget and payment tracker",
     "short": "Budget tracker",
@@ -8,7 +41,6 @@
     "folder": "tamarack-budget-tracker",
     "summary": "A budget and payment tracker for a home builder, as a live dashboard and a real Excel file. It shows budget versus paid by category, a filterable payments log, change orders, and missing-receipt flags, all done with formulas.",
     "cover": "tamarack-budget-tracker/cover.webp",
-    "featured": true,
     "coverWide": "tamarack-budget-tracker/cover-wide.webp",
     "coverAlt": "Tamarack Build Co. tracker dashboard: remaining balance, revised budget, paid to date and missing receipts",
     "demo": "tamarack-budget-tracker/demo/index.html",
@@ -132,34 +164,6 @@
       }
     ],
     "labelNote": "The shop, product, prices and stock are made up, and so are the contact details. Tested offline with LiquidJS and headless Chrome; not installed on a real Shopify store, and no sales or results are claimed."
-  },
-  {
-    "id": "linden-field-psychology",
-    "title": "Linden Field Psychology: a four-page practice site",
-    "short": "Psychology practice site",
-    "category": "Website",
-    "year": 2026,
-    "folder": "linden-field-psychology",
-    "summary": "A four-page site for a psychology practice, with home, services, about, and a getting started page. Intake goes through a placeholder portal, sessions are by telehealth, and the site itself does not collect health information.",
-    "cover": "linden-field-psychology/cover.webp",
-    "coverAlt": "Linden Field Psychology homepage, with a Yosemite Valley sunset photo, the line Therapy for discovering meaning, one moment at a time, and a Request an appointment button",
-    "demo": "linden-field-psychology/demo/index.html",
-    "demoLabel": "Open the live site",
-    "gallery": [
-      {
-        "src": "linden-field-psychology/screenshots/desktop.webp",
-        "alt": "The homepage on a wide screen, with the sunset hero, the rise, meaning, presence line and the service rows"
-      },
-      {
-        "src": "linden-field-psychology/screenshots/about.webp",
-        "alt": "The about page, with the placeholder portrait and credentials"
-      },
-      {
-        "src": "linden-field-psychology/screenshots/mobile.webp",
-        "alt": "The site on a phone"
-      }
-    ],
-    "labelNote": "The practice, clinician, credentials, town and contact details are made up. The portal link and booking times are for show, and the site does not collect health information. Not client work."
   },
   {
     "id": "larchyard-logo-redesign",

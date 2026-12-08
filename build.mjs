@@ -182,7 +182,6 @@ const SERVICES = [
   ['Spreadsheets', 'A budget, payment log or job tracker in Excel or Google Sheets.', '', ''],
   ['Writing', 'Articles, listings, video scripts, posting plans, and other copy.', '', ''],
   ['WordPress formatting', 'I get a batch of drafts live, with headings, images and SEO fields, once the copy and images are ready.', '', 'From $20 / article'],
-  ['Facebook &amp; Instagram ads', 'Six feed ads with headlines and captions, plus a 15-second Reel script.', '', 'From $175 / ad set'],
   ['Something else?', "If it's done on a computer, I can probably help. Data cleanup, file conversions, research, fixing a broken page. Send it over and I'll tell you straight if it's a fit.", '', '', 'service--else'],
 ]
 
@@ -196,8 +195,8 @@ function homepage() {
   const fn = featured ? pieces.indexOf(featured) + 1 : 0;
   const chips = [`<button class="chip" type="button" data-filter="all" aria-pressed="true">All <span>${pieces.length}</span></button>`,
     ...order.map((g) => `<button class="chip" type="button" data-filter="${esc(g)}" data-slug="${slugify(g)}" data-aliases="${(OLD_SLUG_ALIASES[g] || []).join(' ')}" aria-pressed="false">${esc(g)} <span>${counts[g]}</span></button>`)].join('\n      ');
-  const fImg = featured ? (featured.coverWide ? `work/${featured.id}/img/cover-wide.webp` : `work/${featured.id}/img/cover.webp`) : '';
-  const fPhone = featured && featured.coverPhone ? `work/${featured.id}/img/cover-phone.webp` : '';
+  const fImg = featured ? (featured.featuredWide ? `work/${featured.id}/img/featured-wide.webp` : featured.coverWide ? `work/${featured.id}/img/cover-wide.webp` : `work/${featured.id}/img/cover.webp`) : '';
+  const fPhone = featured && featured.featuredPhone ? `work/${featured.id}/img/featured-phone.webp` : featured && featured.coverPhone ? `work/${featured.id}/img/cover-phone.webp` : '';
   const FILTER_SLUGS = [...new Set([
     ...order.map((g) => slugify(g)),
     ...order.flatMap((g) => OLD_SLUG_ALIASES[g] || []),
@@ -430,6 +429,9 @@ pieces.forEach((p, i) => {
   const src = path.join(PIECES_DIR, p.folder);
   if (fs.existsSync(path.join(src, 'demo'))) copyDir(path.join(src, 'demo'), path.join(out, 'demo'));
   const imgs = [p.cover, p.coverWide, p.coverPhone, ...(p.gallery || []).map((g) => g.src)].filter(Boolean);
+  for (const [k, name] of [['featuredWide', 'featured-wide.webp'], ['featuredPhone', 'featured-phone.webp']]) {
+    if (p[k]) { ensure(path.join(out, 'img')); fs.copyFileSync(path.join(PIECES_DIR, p[k]), path.join(out, 'img', name)); }
+  }
   for (const rel of imgs) {
     const url = assetUrl(p, rel);
     if (url.startsWith('img/')) fs.copyFileSync(path.join(PIECES_DIR, rel), path.join(out, url));
